@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LSE Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Urbanist:wght@600;700;800&display=swap">
+<style>
+/* Nomics look: warm grey canvas, white panels, illustrated paper scenes, lime accent, dark pill actions. Single light theme by design. */
+:root{
+  color-scheme:light;
+  --canvas:#F3F3EF; --white:#FFFFFF; --frame:#F3F3F0; --line:#E8E5DD; --line-2:#D6D1C6;
+  --ink:#111111; --ink-2:#55565C; --muted:#8D8E94;
+  --lime:#D7F25F; --lime-2:#C6E64A; --lime-soft:#F1FBD0;
+  --coral:#D9534F; --coral-soft:#FBE9E8; --mustard:#D99A4E;
+  --paper:#DCD1BC; --paper-2:#E9E1D0; --wood:#8A5A33; --outline:#2F2418;
+  --display:"Urbanist","Inter",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--lime-2);outline-offset:2px;border-radius:10px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--ink);font-weight:600}
+.muted{color:var(--muted)}
+.eyebrow{font-size:12px;font-weight:600;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* ---------- app screens ---------- */
+.col{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 28px}
+.col.wide{max-width:1100px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.card{background:var(--white);border-radius:24px;padding:22px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;background:var(--frame);color:var(--ink)}
+.pill.dark{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;font-weight:600;font-size:15px;background:var(--ink);color:#fff;transition:transform .1s,opacity .2s}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{background:#E7E6E1;color:#B9B8B2}
+.btn.full{width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.small{padding:8px 14px;font-size:13px}
+input[type=text],input[type=password],textarea{font:inherit;color:var(--ink);background:var(--frame);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;width:100%}
+input:focus,textarea:focus{border-color:var(--ink);outline:none;background:#fff}
+label.lbl{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+.notice{background:#FBF3E4;border-radius:14px;padding:12px 14px;font-size:14px}
+.err{background:var(--coral-soft);color:#8E2C29;border-radius:14px;padding:12px 14px;font-size:14px}
+.big{font-family:var(--display);font-weight:800;font-size:52px;line-height:1;font-variant-numeric:tabular-nums}
+.tilesR{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tileR{background:var(--white);border-radius:18px;padding:14px 16px}
+.tileR b{display:block;font-family:var(--display);font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.tileR span{font-size:13px;color:var(--muted)}
+.up{color:#4E7A17}.down{color:var(--coral)}
+.bars{display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:center}
+@media (max-width:600px){.bar-row{grid-template-columns:1fr;gap:4px}}
+.bar-row .lab{font-size:14px;font-weight:600}
+.track{display:grid;gap:4px}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}
+.hbar .bg{height:12px;border-radius:6px;background:var(--frame);overflow:hidden}
+.hbar .fill{height:100%;border-radius:6px}
+.hbar .v{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.seg3{display:inline-flex;border-radius:999px;padding:4px;gap:3px;background:var(--frame);flex-wrap:wrap}
+.seg3 button{border:0;background:transparent;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.seg3 button.sel{background:var(--ink);color:#fff}
+.tbl{overflow-x:auto;border-radius:18px;background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.n{font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--frame)}
+.empty{text-align:center;padding:32px 18px;border:1.5px dashed var(--line-2);border-radius:18px}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:640px){.detail-grid{grid-template-columns:1fr}}
+.steps{margin:0;padding-left:18px;font-size:13px}
+.steps li{margin-bottom:3px}
+
+/* ---------- player ---------- */
+.player{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.ptop{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--white);border-bottom:1px solid var(--line);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.xbtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--frame);font-size:20px;display:grid;place-items:center}
+.prog{display:flex;gap:4px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.prog i.done{background:var(--ink)}
+.prog i.now{background:var(--lime-2)}
+.qcount{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.pbody{flex:1;padding:16px max(12px,env(safe-area-inset-right,0px)) 20px max(12px,env(safe-area-inset-left,0px));display:flex;justify-content:center}
+.frame{width:100%;max-width:1180px;background:var(--white);border-radius:28px;padding:10px;display:grid;grid-template-columns:1fr;gap:10px;align-self:flex-start}
+@media (min-width:880px){.frame{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding:12px;gap:18px}.panel{padding:22px 18px 18px 8px}}
+.scene{position:relative;border-radius:22px;overflow:hidden;background:var(--paper);aspect-ratio:3/2;align-self:start}
+.scene > svg{display:block;width:100%;height:100%}
+.scene .htmlover{position:absolute;inset:0}
+.panel{display:flex;flex-direction:column;gap:12px;padding:6px 8px 10px;min-width:0}
+.tag{align-self:flex-start;background:var(--frame);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600}
+.tag.lime{background:var(--lime)}
+.tag.coral{background:var(--coral);color:#fff}
+.panel h2{font-size:25px;line-height:1.18}
+.panel .body{font-size:15px;color:var(--ink-2)}
+.preview-note{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 -6px}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel > *{animation:fadeup .35s var(--ease) both}
+
+/* options (Nomics style) */
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;font-size:15px;font-weight:600;line-height:1.35;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--line-2)}
+.opt .k{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--frame)}
+.opt.sel{border-color:var(--ink)}
+.opt.sel .k{background:var(--ink);color:#fff}
+.opt.right{background:var(--lime-soft);border-color:var(--lime-2)}
+.opt.right .k{background:var(--lime-2);color:var(--ink)}
+.opt.wrong{background:var(--coral-soft);border-color:#EFB3B0}
+.opt.wrong .k{background:#fff;color:var(--ink)}
+.opt:disabled:not(.right):not(.wrong):not(.sel){color:var(--muted)}
+.opt.check .k{border-radius:8px}
+.opt.check.sel .k::after{content:"✓"}
+.fb{background:var(--frame);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--ink-2)}
+.fb b{color:var(--ink)}
+
+/* drag & drop */
+.tray{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:18px;background:var(--frame);min-height:58px}
+.tray.ready{outline:2px dashed var(--lime-2);outline-offset:-2px}
+.dragitem{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.dragitem.dragging{opacity:.25}
+.dragitem.sel{outline:3px solid var(--lime-2);outline-offset:2px}
+.dragitem[data-locked]{cursor:default}
+.ghost{box-shadow:0 14px 28px rgba(17,17,17,.22)!important}
+.chipd{background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;font-size:13px;font-weight:600;line-height:1.3;text-align:left;display:flex;align-items:center;gap:8px}
+.chipd img,.chipd .ic{width:26px;height:26px;flex:0 0 26px}
+.chipd .sub{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.zone .chipd .sub{display:none}
+.zone .chipd b{font-size:11px}
+.chipd.ok{background:var(--lime-soft);border-color:var(--lime-2)}
+.chipd.no{background:var(--coral-soft);border-color:#EFB3B0}
+.hover{outline:3px dashed var(--lime-2);outline-offset:3px}
+.pop{animation:popin .35s var(--ease)}
+@keyframes popin{from{transform:scale(.85);opacity:.4}to{transform:none;opacity:1}}
+
+/* drop zones that sit over the scene */
+.zone{position:absolute;border:2px dashed rgba(47,36,24,.35);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:4px;transition:background .2s,border-color .2s}
+.zone.ready{border-color:#6C8A1A;background:rgba(215,242,95,.28);cursor:pointer}
+.zone .seat{width:100%;display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.zone .chipd{font-size:11px;padding:5px 7px;border-radius:10px}
+.zone .chipd .ic{width:18px;height:18px;flex-basis:18px}
+.zone.filled{border-style:solid;border-color:transparent;background:transparent}
+.zlab{position:absolute;font-family:var(--display);font-weight:700;font-size:12px;color:#4A3A28;text-align:center;pointer-events:none}
+
+/* chain */
+.chain{display:flex;flex-direction:column;gap:6px}
+.link{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;border-radius:16px;padding:10px 12px;min-height:54px;background:var(--frame);border:1.5px dashed var(--line-2);transition:transform .3s var(--ease),background .3s}
+.link.fixed{background:var(--ink);color:#fff;border:0;font-weight:600;font-size:14px}
+.link .n{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--ink)}
+.link.fixed .n{background:var(--lime)}
+.link .seat{display:flex;min-height:34px}
+.link .seat .chipd{width:100%}
+.link.ready{border-color:var(--lime-2);background:var(--lime-soft);cursor:pointer}
+.link.fire{animation:fire .5s var(--ease)}
+@keyframes fire{40%{transform:translateX(6px);background:var(--lime)}}
+.link.ok{background:var(--lime-soft);border:1.5px solid var(--lime-2)}
+.link.no{background:var(--coral-soft);border:1.5px solid #EFB3B0}
+
+/* sentence gaps */
+.sentence{font-size:18px;line-height:2.15;font-weight:500}
+.gap{border:0;border-bottom:2.5px solid var(--line-2);background:transparent;font:inherit;font-weight:700;color:var(--muted);padding:0 4px;border-radius:4px 4px 0 0}
+.gap.active{border-bottom-color:var(--ink);color:var(--ink);background:var(--lime-soft)}
+.gap.filled{color:var(--ink)}
+.gap.right{background:var(--lime-soft);border-bottom-color:var(--lime-2)}
+.gap.wrong{background:var(--coral-soft);border-bottom-color:var(--coral)}
+
+/* scene animations */
+.walkin{animation:walkin 1.1s var(--ease) both}
+@keyframes walkin{from{transform:translateX(-160px)}to{transform:none}}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.stampmark{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(2.4) rotate(-14deg)}
+.stampmark.on{animation:stamp .45s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stamp{to{opacity:1;transform:scale(1) rotate(-14deg)}}
+.chipgrow{transform-box:fill-box;transform-origin:bottom;animation:chipgrow .6s var(--ease) both}
+@keyframes chipgrow{from{transform:scaleY(0)}}
+.belt-move{animation:beltmove 1s linear infinite}
+@keyframes beltmove{to{transform:translateX(-24px)}}
+.drawline{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.8s .2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.rollin{animation:rollin .7s var(--ease) both}
+@keyframes rollin{from{transform:translateX(-120%)}}
+.tobin0{animation:tobin0 .5s ease-in forwards}.tobin1{animation:tobin1 .5s ease-in forwards}
+@keyframes tobin0{to{transform:translate(-40%,160%) scale(.3);opacity:0}}
+@keyframes tobin1{to{transform:translate(40%,160%) scale(.3);opacity:0}}
+.binflash{animation:binflash .5s}
+@keyframes binflash{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.stampmark{opacity:1;transform:rotate(-14deg)}}
+</style>
+</head>
+<body>
+<div id="app"><div class="col"><div class="card"><span class="pill dark">LSE workshop</span><p class="muted" style="margin-top:12px">Loading…</p></div></div></div>
+<script>
+/* ================================================================== SETTINGS
+   Paste the Web app URL from Google Apps Script between the quotes below.
+   It looks like https://script.google.com/macros/s/XXXXXXXX/exec          */
+const CONFIG = { SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyLbosMo315rk7gIlyPsB3xJxq-zwLqggqMXnUyKxgjhkJIOtEscjxNOu_wSfTAEYnQ/exec" };
+/* ================================================================== */
+CONFIG.SCRIPT_URL = String(CONFIG.SCRIPT_URL || "").trim();
+const CONNECTED = /^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[^/]+\/exec/.test(CONFIG.SCRIPT_URL);
+/* =====================================================================
+   ART — flat outlined characters on textured paper (our own constants)
+   ===================================================================== */
+const O = "#2F2418";        // outline
+const SW = 2.6;             // stroke width
+const PAPER = `<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .18  0 0 0 0 .14  0 0 0 0 .09  0 0 0 .55 0"/></filter>
+</defs>`;
+const grain = `<rect width="600" height="400" filter="url(#grain)" opacity=".38" style="mix-blend-mode:multiply" pointer-events="none"/>`;
+function svgScene(inner, bg){ return `<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PAPER}<rect width="600" height="400" fill="${bg || "#DCD1BC"}"/>${inner}${grain}</svg>`; }
+
+/* full-body person, feet at (x,y). scale s. */
+function person(o){
+  const s = o.s || 1, skin = o.skin || "#C68A63", hair = o.hair || "#2A1B12", top = o.top || "#4C7FB8", bottom = o.bottom || "#2F3A4A";
+  const st = `stroke="${O}" stroke-width="${SW / s}" stroke-linejoin="round" stroke-linecap="round"`;
+  let hairBack = "", hairFront = "";
+  switch(o.hairStyle){
+    case "long": hairBack = `<path d="M-19 -150 C-22 -176 22 -176 19 -150 L22 -112 L-22 -112Z" fill="${hair}" ${st}/>`; hairFront = `<path d="M-17 -146 C-17 -164 -2 -168 6 -166 C14 -164 19 -158 17 -146 C11 -154 2 -157 -8 -155 C-12 -153 -15 -150 -17 -146Z" fill="${hair}" ${st}/>`; break;
+    case "bun": hairBack = `<circle cx="0" cy="-172" r="8" fill="${hair}" ${st}/>`; hairFront = `<path d="M-17 -144 C-18 -162 -6 -167 0 -167 C8 -167 18 -162 17 -144 C12 -154 6 -157 0 -157 C-6 -157 -12 -154 -17 -144Z" fill="${hair}" ${st}/>`; break;
+    case "curly": hairFront = [[-12,-158,7],[-3,-163,8],[7,-162,8],[14,-154,6],[-16,-150,5]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${hair}" ${st}/>`).join(""); break;
+    case "bald": hairFront = ""; break;
+    default: hairFront = `<path d="M-17 -146 C-18 -164 -4 -168 3 -167 C13 -166 18 -159 17 -146 C13 -154 6 -157 0 -157 C-7 -157 -13 -153 -17 -146Z" fill="${hair}" ${st}/>`;
+  }
+  const beard = o.beard ? `<path d="M-13 -138 C-12 -126 -5 -123 0 -123 C5 -123 12 -126 13 -138 C8 -133 4 -132 0 -132 C-4 -132 -8 -133 -13 -138Z" fill="${hair}" ${st}/>` : "";
+  const glasses = o.glasses ? `<g fill="none" stroke="${O}" stroke-width="${1.8 / s}"><circle cx="-6" cy="-143" r="4.2"/><circle cx="7" cy="-143" r="4.2"/><path d="M-1.8 -143h4.6"/></g>` : "";
+  const armL = o.wave ? `<path d="M-20 -106 L-34 -132" stroke="${top}" stroke-width="${11 / s}" stroke-linecap="round"/><path d="M-20 -106 L-34 -132" fill="none" ${st} stroke-opacity="0"/><circle cx="-35" cy="-136" r="5.5" fill="${skin}" ${st}/>`
+    : `<rect x="-29" y="-108" width="10" height="44" rx="5" fill="${top}" ${st}/><circle cx="-24" cy="-60" r="5.5" fill="${skin}" ${st}/>`;
+  const armR = o.holdPhone ? `<rect x="19" y="-108" width="10" height="30" rx="5" fill="${top}" ${st} transform="rotate(-50 24 -104)"/><rect x="26" y="-124" width="13" height="21" rx="3" fill="#2B2A28" ${st}/>`
+    : `<rect x="19" y="-108" width="10" height="44" rx="5" fill="${top}" ${st}/><circle cx="24" cy="-60" r="5.5" fill="${skin}" ${st}/>`;
+  return `<g transform="translate(${o.x} ${o.y}) scale(${s})" ${o.cls ? `class="${o.cls}"` : ""}>
+    <rect x="-13" y="-62" width="11" height="58" rx="4" fill="${bottom}" ${st}/><rect x="2" y="-62" width="11" height="58" rx="4" fill="${bottom}" ${st}/>
+    <path d="M-16 -4 h15 v4 h-17z M1 -4 h15 l2 4 h-17z" fill="#2B2320" ${st}/>
+    ${hairBack}
+    <rect x="-21" y="-114" width="42" height="58" rx="13" fill="${top}" ${st}/>
+    ${armL}${armR}
+    <rect x="-5" y="-126" width="10" height="13" fill="${skin}" ${st}/>
+    <ellipse cx="0" cy="-143" rx="16" ry="18" fill="${skin}" ${st}/>
+    ${hairFront}
+    <circle cx="-6" cy="-143" r="1.9" fill="${O}"/><circle cx="7" cy="-143" r="1.9" fill="${O}"/>
+    <path d="M-4 -134 Q1 -130 6 -134" fill="none" stroke="${O}" stroke-width="${1.8 / s}" stroke-linecap="round"/>
+    ${beard}${glasses}
+  </g>`;
+}
+const CAST = {
+  maya:  { skin:"#8A5A3C", hair:"#1A120C", hairStyle:"curly", top:"#D99A4E", bottom:"#3A4A5E" },
+  ana:   { skin:"#C68A63", hair:"#2A1B12", hairStyle:"bun", top:"#6FA36B", bottom:"#3A3F4A" },
+  you:   { skin:"#E6B794", hair:"#5A3A22", hairStyle:"short", top:"#4C7FB8", bottom:"#2F3A4A" },
+  guide: { skin:"#6E4630", hair:"#140E0A", hairStyle:"short", top:"#2F3E5C", bottom:"#2B2F38", glasses:true },
+  barista:{ skin:"#D9A07A", hair:"#4A2A18", hairStyle:"long", top:"#B65A2C", bottom:"#2F2A26" },
+  minister:{ skin:"#E9C3A0", hair:"#9A9590", hairStyle:"short", top:"#3A3F4A", bottom:"#2B2F38", glasses:true },
+  shopper:{ skin:"#A8714B", hair:"#1E140E", hairStyle:"long", top:"#8A74C4", bottom:"#3A3F4A" },
+};
+const P_ = (k, x, y, extra) => person(Object.assign({ x, y }, CAST[k], extra || {}));
+
+/* chip stack (money) */
+function chips(x, y, n, color, id){
+  let g = `<g ${id ? `id="${id}"` : ""}>`;
+  for (let i = 0; i < n; i++) g += `<g><ellipse cx="${x}" cy="${y - i * 7}" rx="17" ry="6" fill="${color}" stroke="${O}" stroke-width="2"/><ellipse cx="${x}" cy="${y - i * 7 - 2}" rx="11" ry="3.4" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6"/></g>`;
+  return g + "</g>";
+}
+const IMG = {
+  coin:"img/3d/coin.png", bank:"img/3d/bank.png", building:"img/3d/classical_building.png", ledger:"img/3d/ledger.png",
+};
+
+const SCENES = {
+  classroom(){ return svgScene(`
+    <rect x="0" y="300" width="600" height="100" fill="#B89A72"/><path d="M0 300 H600" stroke="${O}" stroke-width="3"/>
+    <rect x="70" y="40" width="460" height="250" rx="10" fill="#3F5B4C" stroke="${O}" stroke-width="5"/><rect x="82" y="52" width="436" height="226" rx="6" fill="#4C6B5A"/>
+    <rect x="235" y="165" width="130" height="105" fill="#E9E1D0" stroke="${O}" stroke-width="3"/><rect x="105" y="205" width="130" height="65" fill="#E9E1D0" stroke="${O}" stroke-width="3"/><rect x="365" y="228" width="130" height="42" fill="#E9E1D0" stroke="${O}" stroke-width="3"/>
+    <text x="300" y="228" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="34" fill="${O}">1</text><text x="170" y="250" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="28" fill="${O}">2</text><text x="430" y="259" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="24" fill="${O}">3</text>
+    <rect x="90" y="286" width="420" height="8" rx="3" fill="#C9B08A" stroke="${O}" stroke-width="2"/>
+    ${P_("guide", 545, 380, { s:.95 })}`); },
+  gallery(){ return svgScene(`
+    <rect width="600" height="400" fill="#E4DCCB"/><rect x="0" y="318" width="600" height="82" fill="#A88A62"/><path d="M0 318 H600" stroke="${O}" stroke-width="3"/>
+    <path d="M40 88 H560" stroke="${O}" stroke-width="3"/>
+    ${[0,1,2,3].map(i => { const x = 52 + i * 128; return `<path d="M${x + 52} 88 L${x + 52} 110" stroke="${O}" stroke-width="2"/><rect x="${x}" y="110" width="104" height="120" rx="6" fill="#F3EEE4" stroke="#7A5530" stroke-width="7"/>`; }).join("")}
+    <path d="M52 262 H548" stroke="${O}" stroke-width="3" marker-end="url(#arr)"/>
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${O}"/></marker></defs>
+    <text x="52" y="285" font-family="Urbanist" font-weight="700" font-size="14" fill="${O}">Earliest</text><text x="548" y="285" text-anchor="end" font-family="Urbanist" font-weight="700" font-size="14" fill="${O}">Most recent</text>
+    ${P_("maya", 300, 392, { s:.62 })}`); },
+  phone(){ return svgScene(`
+    <rect width="600" height="400" fill="#D9E2E6"/><rect x="0" y="300" width="600" height="100" fill="#B9A688"/><path d="M0 300 H600" stroke="${O}" stroke-width="3"/>
+    <rect x="40" y="60" width="150" height="110" rx="6" fill="#EEF3F4" stroke="${O}" stroke-width="3"/><path d="M115 60 V170 M40 115 H190" stroke="${O}" stroke-width="3"/>
+    <rect x="420" y="120" width="120" height="180" rx="6" fill="#B65A2C" stroke="${O}" stroke-width="3"/><circle cx="525" cy="215" r="4" fill="${O}"/>
+    <g class="bob"><rect x="250" y="40" width="150" height="250" rx="22" fill="#2B2A28" stroke="${O}" stroke-width="3"/><rect x="262" y="58" width="126" height="214" rx="12" fill="#F7F7F4"/>
+      <text x="325" y="100" text-anchor="middle" font-family="Inter" font-weight="600" font-size="12" fill="#8D8E94">Current account</text>
+      <text x="325" y="140" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="23" fill="#111">£1,000.00</text>
+      <rect x="278" y="168" width="94" height="10" rx="5" fill="#E8E5DD"/><rect x="278" y="188" width="70" height="10" rx="5" fill="#E8E5DD"/><rect x="278" y="208" width="84" height="10" rx="5" fill="#E8E5DD"/></g>
+    ${P_("maya", 210, 392, { s:.78, holdPhone:true })}`); },
+  street(){ return svgScene(`
+    <rect width="600" height="400" fill="#D6E0E4"/><rect x="0" y="320" width="600" height="80" fill="#A9A192"/><path d="M0 320 H600" stroke="${O}" stroke-width="3"/>
+    ${[["#C9A178",20,"BAKERY"],["#8EAAC0",215,"PHARMACY"],["#B65A2C",410,"GROCER"]].map(([c,x,t]) => `<rect x="${x}" y="110" width="170" height="210" fill="${c}" stroke="${O}" stroke-width="3"/><rect x="${x + 12}" y="126" width="146" height="30" rx="4" fill="#F3EEE4" stroke="${O}" stroke-width="2.5"/><text x="${x + 85}" y="147" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="15" fill="${O}">${t}</text><rect x="${x + 20}" y="178" width="70" height="80" fill="#EEF3F4" stroke="${O}" stroke-width="2.5"/><rect x="${x + 104}" y="200" width="46" height="120" fill="#5A4A3A" stroke="${O}" stroke-width="2.5"/>`).join("")}
+    ${P_("shopper", 300, 392, { s:.7 })}${P_("you", 120, 392, { s:.66 })}`); },
+  sorting(){ return svgScene(`
+    <rect width="600" height="400" fill="#D3DCE2"/><rect x="0" y="330" width="600" height="70" fill="#9AA3AA"/><path d="M0 330 H600" stroke="${O}" stroke-width="3"/>
+    <rect x="30" y="120" width="540" height="40" rx="20" fill="#2F3E5C" stroke="${O}" stroke-width="3"/>
+    <g class="belt-move">${Array.from({ length: 26 }, (_, i) => `<path d="M${40 + i * 24} 126 v28" stroke="#5F7FA0" stroke-width="3"/>`).join("")}</g>
+    <rect x="30" y="160" width="540" height="10" fill="#1E2A40" stroke="${O}" stroke-width="2"/>
+    <path d="M110 250 h170 l-12 90 h-146z" fill="#7FA7C9" stroke="${O}" stroke-width="3" id="bin0art"/><rect x="100" y="236" width="190" height="16" rx="6" fill="#4C7FB8" stroke="${O}" stroke-width="3"/>
+    <path d="M320 250 h170 l-12 90 h-146z" fill="#E3B27A" stroke="${O}" stroke-width="3" id="bin1art"/><rect x="310" y="236" width="190" height="16" rx="6" fill="#D99A4E" stroke="${O}" stroke-width="3"/>
+    <text x="195" y="290" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="15" fill="${O}">Central bank</text><text x="195" y="308" text-anchor="middle" font-family="Urbanist" font-weight="700" font-size="13" fill="${O}">money</text>
+    <text x="405" y="290" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="15" fill="${O}">Commercial bank</text><text x="405" y="308" text-anchor="middle" font-family="Urbanist" font-weight="700" font-size="13" fill="${O}">money</text>`); },
+  bank(){ return svgScene(`
+    <rect width="600" height="400" fill="#E2D8C4"/><rect x="0" y="300" width="600" height="100" fill="#B89A72"/><path d="M0 300 H600" stroke="${O}" stroke-width="3"/>
+    <rect x="300" y="26" width="270" height="200" rx="6" fill="#F1EADB" stroke="${O}" stroke-width="5"/>
+    <text x="435" y="54" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="16" fill="${O}">The bank's balance sheet</text>
+    <path d="M435 64 V200" stroke="${O}" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="368" y="80" text-anchor="middle" font-family="Urbanist" font-weight="700" font-size="12" fill="${O}">What it owns</text><text x="502" y="80" text-anchor="middle" font-family="Urbanist" font-weight="700" font-size="12" fill="${O}">What it owes</text>
+    ${chips(340, 190, 3, "#D9B24C")}${chips(395, 190, 8, "#6FA36B", "loanstack")}${chips(475, 190, 9, "#3F6E9C", "depstack")}${chips(530, 190, 2, "#B65A2C")}
+    <g id="newchips"></g>
+    <text x="340" y="214" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="${O}">Reserves</text><text x="395" y="214" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="${O}">Loans</text><text x="475" y="214" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="${O}">Deposits</text><text x="530" y="214" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="${O}">Capital</text>
+    <rect x="40" y="110" width="80" height="190" fill="#7A5530" stroke="${O}" stroke-width="3"/><rect x="52" y="124" width="56" height="60" fill="#C9DCE4" stroke="${O}" stroke-width="2.5"/><circle cx="108" cy="210" r="4" fill="${O}"/>
+    <text x="80" y="102" text-anchor="middle" font-family="Urbanist" font-weight="700" font-size="11" fill="${O}">To other banks</text>
+    <g class="walkin">${P_("ana", 175, 392, { s:.74 })}</g>
+    <rect x="200" y="260" width="200" height="22" rx="4" fill="${"#9C6B3C"}" stroke="${O}" stroke-width="3"/><rect x="214" y="282" width="172" height="80" fill="#8A5A33" stroke="${O}" stroke-width="3"/>
+    <g id="slip"><rect x="250" y="236" width="98" height="30" rx="3" fill="#FBF8F0" stroke="${O}" stroke-width="2.2" transform="rotate(-4 299 251)"/><text x="299" y="250" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="${O}" transform="rotate(-4 299 251)">Loan application</text><text x="299" y="261" text-anchor="middle" font-family="Inter" font-weight="600" font-size="9" fill="${O}" transform="rotate(-4 299 251)">£10,000</text>
+      <g class="stampmark" id="stamp"><rect x="262" y="226" width="74" height="22" rx="4" fill="none" stroke="#5E8A12" stroke-width="3"/><text x="299" y="242" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="13" fill="#5E8A12">APPROVED</text></g></g>
+    ${P_("you", 430, 392, { s:.74 })}`); },
+  chartboard(){ return svgScene(`
+    <rect x="0" y="320" width="600" height="80" fill="#B89A72"/><path d="M0 320 H600" stroke="${O}" stroke-width="3"/>
+    <rect x="60" y="30" width="420" height="280" rx="8" fill="#F3EEE4" stroke="${O}" stroke-width="5"/>
+    <path d="M110 260 H450 M110 60 V260" stroke="${O}" stroke-width="2.5"/>
+    <path d="M110 105 H450" stroke="${"#C63C32"}" stroke-width="3" stroke-dasharray="9 7"/><text x="446" y="96" text-anchor="end" font-family="Urbanist" font-weight="800" font-size="15" fill="#C63C32">Limit</text>
+    <path class="drawline" d="M112 250 C 170 245, 210 215, 260 170 S 360 112, 448 109" fill="none" stroke="#4E7A17" stroke-width="5" stroke-linecap="round"/>
+    <text x="92" y="160" text-anchor="middle" font-family="Urbanist" font-weight="700" font-size="14" fill="${O}" transform="rotate(-90 92 160)">Bank lending</text>
+    <text x="280" y="288" text-anchor="middle" font-family="Urbanist" font-weight="700" font-size="14" fill="${O}">Time</text>
+    ${P_("guide", 530, 392, { s:.82 })}`); },
+  centralbank(){ return svgScene(`
+    <rect width="600" height="400" fill="#D9E2E6"/><rect x="0" y="330" width="600" height="70" fill="#A9A192"/><path d="M0 330 H600" stroke="${O}" stroke-width="3"/>
+    <path d="M110 120 L300 46 L490 120Z" fill="#E9E1D0" stroke="${O}" stroke-width="3.5"/><rect x="120" y="120" width="360" height="16" fill="#E9E1D0" stroke="${O}" stroke-width="3"/>
+    ${[150,210,270,330,390,440].map(x => `<rect x="${x}" y="136" width="26" height="170" fill="#F3EEE4" stroke="${O}" stroke-width="3"/>`).join("")}
+    <rect x="104" y="306" width="392" height="24" fill="#E9E1D0" stroke="${O}" stroke-width="3"/>
+    <text x="300" y="108" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="13" fill="${O}">CENTRAL BANK</text>
+    <g class="walkin"><rect x="30" y="268" width="70" height="44" rx="6" fill="#D9B24C" stroke="${O}" stroke-width="3"/><circle cx="45" cy="318" r="9" fill="#5A4A3A" stroke="${O}" stroke-width="2.5"/><circle cx="86" cy="318" r="9" fill="#5A4A3A" stroke="${O}" stroke-width="2.5"/>
+      <text x="65" y="295" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="11" fill="${O}">RESERVES</text></g>
+    ${P_("guide", 540, 392, { s:.7 })}`); },
+  cafe(){ return svgScene(`
+    <rect width="600" height="400" fill="#EBDCC6"/>
+    <g>${Array.from({ length: 10 }, (_, i) => `<rect x="${i * 60}" y="0" width="60" height="60" fill="${i % 2 ? "#F3EEE4" : "#4C7FB8"}"/>`).join("")}</g>
+    <rect x="0" y="60" width="600" height="8" fill="${O}"/>
+    <rect x="60" y="100" width="190" height="120" rx="6" fill="#F3EEE4" stroke="${O}" stroke-width="3"/><text x="155" y="130" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="15" fill="${O}">CAFÉ LISBOA</text>
+    <text x="80" y="160" font-family="Inter" font-weight="600" font-size="12" fill="${O}">Bica</text><text x="230" y="160" text-anchor="end" font-family="Inter" font-weight="700" font-size="12" fill="${O}">€1.20</text>
+    <text x="80" y="182" font-family="Inter" font-weight="600" font-size="12" fill="${O}">Pastel de nata</text><text x="230" y="182" text-anchor="end" font-family="Inter" font-weight="700" font-size="12" fill="${O}">€1.60</text>
+    ${P_("barista", 420, 300, { s:.74 })}
+    <rect x="0" y="270" width="600" height="130" fill="#8A5A33" stroke="${O}" stroke-width="3"/><rect x="0" y="262" width="600" height="14" fill="#B07B4B" stroke="${O}" stroke-width="3"/>
+    <g class="bob"><rect x="280" y="200" width="70" height="66" rx="8" fill="#2B2A28" stroke="${O}" stroke-width="3"/><rect x="288" y="208" width="54" height="30" rx="4" fill="#DCE8F0"/><text x="315" y="228" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="13" fill="#111">€2.80</text></g>
+    <path d="M140 262 c0-18 8-24 18-24 s18 6 18 24z" fill="#F3EEE4" stroke="${O}" stroke-width="3"/><path d="M176 248 c10 0 10 10 0 10" fill="none" stroke="${O}" stroke-width="3"/>`); },
+  meeting(){ return svgScene(`
+    <rect width="600" height="400" fill="#DDE3EA"/>
+    <rect x="200" y="40" width="200" height="120" rx="6" fill="#2F3E8C" stroke="${O}" stroke-width="3"/>
+    ${Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2; return `<circle cx="${300 + Math.cos(a) * 36}" cy="${100 + Math.sin(a) * 36}" r="4" fill="#F1C766"/>`; }).join("")}
+    ${P_("minister", 140, 300, { s:.8 })}${P_("guide", 470, 300, { s:.8 })}
+    <path d="M40 300 H560 L540 330 H60Z" fill="#9C6B3C" stroke="${O}" stroke-width="3"/><rect x="80" y="330" width="440" height="70" fill="#8A5A33" stroke="${O}" stroke-width="3"/>
+    <g id="caseart"><rect x="220" y="236" width="160" height="70" rx="8" fill="#7A4E22" stroke="${O}" stroke-width="3"/><path d="M276 236 v-12 a6 6 0 0 1 6-6 h36 a6 6 0 0 1 6 6 v12" fill="none" stroke="${O}" stroke-width="4"/><rect x="220" y="262" width="160" height="6" fill="#5A3A18"/>
+      <g id="papers"></g></g>`); },
+};
+
+/* =====================================================================
+   ENGINE — scene + panel player, drag & drop
+   ===================================================================== */
+function h(tag, props, ...kids){
+  const el = document.createElement(tag);
+  for (const [k,v] of Object.entries(props || {})){
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "html") el.innerHTML = v;          // only ever our own constants
+    else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : String(v));
+  }
+  for (const c of kids.flat(Infinity)){
+    if (c == null || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+const fmtGBP = n => "£" + Math.round(n).toLocaleString("en-GB");
+class Abort extends Error {}
+let RUN = null;            // { token, feedback, LV }
+let SPEED = 1;
+const AUTO = () => window.__AUTO || null;   // test hook: "correct" | "first"
+function token(){ return RUN && RUN.token; }
+function wait(ms){
+  const t = token();
+  return new Promise((res, rej) => setTimeout(() => { if (!RUN || RUN.token !== t) rej(new Abort()); else res(); }, AUTO() ? 2 : ms / SPEED));
+}
+function untilClick(el){
+  const t = token();
+  return new Promise((res, rej) => {
+    el.addEventListener("click", () => { if (!RUN || RUN.token !== t) return rej(new Abort()); res(); }, { once:true });
+    if (AUTO()) setTimeout(() => { el.disabled = false; el.click(); }, 4);
+  });
+}
+
+const P = { scene:null, panel:null, root:null };
+const A = {
+  scene(html){ P.scene.innerHTML = html; },
+  overlay(){ let o = P.scene.querySelector(".htmlover"); if (!o){ o = h("div",{class:"htmlover"}); P.scene.append(o); } return o; },
+  panel(...els){ P.panel.replaceChildren(...els.flat().filter(Boolean)); },
+  add(...els){ P.panel.append(...els.flat().filter(Boolean)); },
+  $(s){ return P.root.querySelector(s); },
+  $$(s){ return [...P.root.querySelectorAll(s)]; },
+  record(id, data){ RUN.LV[id] = data; },
+  head(tag, title, body){
+    return [tag ? h("span",{class:"tag"}, tag) : null, h("h2",{}, title), body ? h("p",{class:"body"}, body) : null];
+  },
+  async button(label, o){
+    o = o || {};
+    const b = h("button",{class:"btn full", disabled:!!o.disabled}, label);
+    P.panel.append(b);
+    if (o.bind) o.bind(b);
+    await untilClick(b);
+    b.remove();
+    return b;
+  },
+  /* Round 1: nothing shown, move on. Round 2 / preview: verdict + reasoning under the answers. */
+  async verdict(s, explain){
+    if (!RUN.feedback){ await wait(250); return; }
+    const word = s >= 1 ? "Correct." : s > 0 ? "Partly right." : "Incorrect.";
+    P.panel.append(h("div",{class:"fb"}, h("b",{}, word + " "), explain));
+    const b = h("button",{class:"btn full"}, "Continue");
+    P.panel.append(b);
+    b.scrollIntoView({ block:"nearest", behavior:"smooth" });
+    await untilClick(b);
+  },
+  async count(el, from, to, fmt, ms){
+    const steps = AUTO() ? 1 : 26;
+    for (let i = 1; i <= steps; i++){ el.textContent = fmt(from + (to - from) * (i / steps)); await wait((ms || 900) / steps); }
+  },
+};
+/* Nomics-style single choice. Returns chosen key. */
+async function choose(id, opts, correct, explain){
+  let v = null, lk;
+  const btns = opts.map(([k, txt], i) => h("button",{class:"opt", "data-k":k, onclick:()=>{ v = k; btns.forEach(b => b.classList.toggle("sel", b.dataset.k === k)); if (lk) lk.disabled = false; }}, h("span",{class:"k"}, "ABCDEF"[i]), h("span",{}, txt)));
+  A.add(h("div",{class:"opts"}, btns));
+  if (AUTO()) btns.find(b => b.dataset.k === (AUTO() === "correct" ? correct : opts.find(o => o[0] !== correct)[0])).click();
+  await A.button("Lock it in", { disabled: v == null, bind:b => lk = b });
+  btns.forEach(b => b.disabled = true);
+  const s = v === correct ? 1 : 0;
+  A.record(id, { c:v, t:opts.find(o => o[0] === v)[1], s });
+  if (RUN.feedback) btns.forEach(b => { b.classList.remove("sel"); if (b.dataset.k === correct) b.classList.add("right"); else if (b.dataset.k === v) b.classList.add("wrong"); });
+  await A.verdict(s, explain);
+  return v;
+}
+
+/* Drag & drop with a tap fallback: tap an item, then tap where it goes. */
+function dnd(o){
+  let sel = null;
+  const clear = () => { if (sel) sel.classList.remove("sel"); sel = null; o.targets().forEach(t => t.classList.remove("ready")); };
+  const zoneOf = el => o.targets().find(t => t.contains(el));
+  const pick = it => { if (sel === it){ clear(); return; }
+    const z = zoneOf(it);
+    if (sel && z && !z.classList.contains("tray") && !it.isSameNode(sel)){ const s = sel; clear(); o.drop(s, z); return; }
+    clear(); sel = it; it.classList.add("sel"); o.targets().forEach(t => t.classList.add("ready")); };
+  const bindItem = it => {
+    if (it._dnd) return; it._dnd = 1;
+    it.addEventListener("pointerdown", e => {
+      if (it.dataset.locked) return;
+      if (e.button != null && e.button !== 0) return;
+      const r = it.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
+      let ghost = null, over = null, moved = false;
+      const move = ev => {
+        const dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (!moved && Math.hypot(dx, dy) > 7){
+          moved = true; clear();
+          ghost = it.cloneNode(true); ghost.classList.add("ghost");
+          Object.assign(ghost.style, { position:"fixed", left:r.left + "px", top:r.top + "px", width:r.width + "px", margin:0, pointerEvents:"none", zIndex:60 });
+          document.body.append(ghost); it.classList.add("dragging");
+        }
+        if (moved){
+          ev.preventDefault();
+          ghost.style.transform = `translate(${dx}px,${dy}px) rotate(2deg) scale(1.03)`;
+          const el = document.elementFromPoint(ev.clientX, ev.clientY);
+          const t = el && o.targets().find(z => z.contains(el));
+          if (t !== over){ if (over) over.classList.remove("hover"); over = t; if (over) over.classList.add("hover"); }
+        }
+      };
+      const up = () => {
+        document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+        if (moved){ ghost.remove(); it.classList.remove("dragging"); if (over){ over.classList.remove("hover"); o.drop(it, over); } it._skip = true; setTimeout(() => it._skip = false, 50); }
+      };
+      document.addEventListener("pointermove", move, { passive:false }); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+    });
+    it.addEventListener("click", e => { e.stopPropagation(); if (it._skip || it.dataset.locked) return; pick(it); });
+  };
+  const bindTarget = t => { if (t._dndt) return; t._dndt = 1; t.addEventListener("click", e => { if (e.target.closest(".dragitem")) return; if (!sel) return; const s = sel; clear(); o.drop(s, t); }); };
+  const refresh = () => { o.items().forEach(bindItem); o.targets().forEach(bindTarget); };
+  refresh();
+  return { refresh, clear };
+}
+function chipItem(id, text){ return h("button",{class:"dragitem chipd", "data-id":id}, text); }
+function placeInto(it, zone, tray, cap){
+  if (zone === tray){ tray.append(it); syncZones(); return; }
+  const seat = zone.querySelector(".seat") || zone;
+  const occ = [...seat.querySelectorAll(".dragitem")].filter(x => x !== it);
+  if (occ.length >= (cap || 1)) tray.append(occ[0]);
+  seat.append(it);
+  it.classList.remove("pop"); void it.offsetWidth; it.classList.add("pop");
+  syncZones();
+}
+function syncZones(){ A.$$(".zone").forEach(z => z.classList.toggle("filled", !!z.querySelector(".dragitem"))); }
+/* a drop zone positioned over the scene in % of the 600x400 artwork */
+function zone(id, x, y, w, hgt, label){
+  const z = h("div",{class:"zone", id, style:`left:${x / 6}%;top:${y / 4}%;width:${w / 6}%;height:${hgt / 4}%`}, h("div",{class:"seat"}));
+  A.overlay().append(z);
+  if (label) A.overlay().append(h("div",{class:"zlab", style:`left:${x / 6}%;top:${(y + hgt + 4) / 4}%;width:${w / 6}%`}, label));
+  return z;
+}
+const idsIn = sel => A.$$(sel).map(z => { const d = z.querySelector(".dragitem"); return d ? d.dataset.id : null; });
+
+function levelScore(ans){
+  if (!ans || typeof ans !== "object") return null;
+  const vals = Object.values(ans).filter(v => v && typeof v.s === "number").map(v => v.s);
+  return vals.length ? vals.reduce((a,b) => a + b, 0) / vals.length : null;
+}
+
+/* =====================================================================
+   LEVELS — illustrated scenes. Round 1 never reveals answers.
+   ===================================================================== */
+function card2(id, title, sub){ return h("button",{class:"dragitem chipd", "data-id":id}, h("span",{}, h("b",{style:"display:block"}, title), sub ? h("small",{class:"sub"}, sub) : null)); }
+
+const LEVELS = [
+
+/* 1 ─ the three jobs of money ─────────────────────────────────────── */
+{ id:"L1", obj:"What makes money money", title:"Which of money's jobs matters most?",
+  async play(){
+    A.scene(SCENES.classroom());
+    const z = [zone("p1", 239, 93, 122, 68), zone("p2", 109, 133, 122, 68), zone("p3", 369, 156, 122, 68)];
+    const tray = h("div",{class:"tray"});
+    A.panel(...A.head("Economics class", "Which of money's jobs matters most?", "Drag the three jobs onto the podium. First place is the one that matters most for something to count as money."), tray);
+    tray.append(card2("moe","Medium of exchange","you can pay with it"), card2("sov","Store of value","it keeps value over time"), card2("uoa","Unit of account","prices and debts are measured in it"));
+    let lock; const upd = () => { if (lock) lock.disabled = z.some(x => !x.querySelector(".dragitem")); };
+    dnd({ items:() => A.$$(".dragitem"), targets:() => [...z, tray], drop:(it, t) => { placeInto(it, t, tray); upd(); } });
+    if (AUTO()){ const o = AUTO() === "correct" ? ["uoa","moe","sov"] : ["moe","sov","uoa"]; z.forEach((x, i) => x.querySelector(".seat").append(A.$(`[data-id=${o[i]}]`))); syncZones(); }
+    await A.button("Lock it in", { disabled:true, bind:b => { lock = b; upd(); } });
+    const r = idsIn(".zone"); const nm = { moe:"Medium of exchange", sov:"Store of value", uoa:"Unit of account" };
+    const s = r[0] === "uoa" ? 1 : r[1] === "uoa" ? 0.5 : 0;
+    A.record("d1", { first:r[0], t:"1st " + nm[r[0]] + " · 2nd " + nm[r[1]] + " · 3rd " + nm[r[2]], s });
+    A.$$(".dragitem").forEach(d => d.dataset.locked = 1);
+    if (RUN.feedback) A.$("[data-id=uoa]").classList.add("ok");
+    await A.verdict(s, "Most people put “medium of exchange” first. Money's oldest job is as a unit of account: a shared way of measuring and recording what people owe. What gets handed over can change; the unit holds the system together.");
+  } },
+
+/* 2 ─ origins ──────────────────────────────────────────────────────── */
+{ id:"L2", obj:"Origins: barter or debt?", title:"Curate the history of money",
+  async play(){
+    A.scene(SCENES.gallery());
+    const z = [0,1,2,3].map(i => zone("f" + i, 58 + i * 128, 116, 92, 108));
+    const tray = h("div",{class:"tray"});
+    A.panel(...A.head("Museum of money", "Curate the history of money", "You're hanging a new exhibition. Drag each exhibit into a frame, in the order you think it first appeared."), tray);
+    tray.append(card2("coins","Coins","stamped metal pieces"), card2("barter","Barter","swapping goods on the spot"), card2("notes","Banknotes","paper money"), card2("debts","Written debts","IOUs recorded in a shared unit, like silver"));
+    let lock; const upd = () => { if (lock) lock.disabled = z.some(x => !x.querySelector(".dragitem")); };
+    dnd({ items:() => A.$$(".dragitem"), targets:() => [...z, tray], drop:(it, t) => { placeInto(it, t, tray); upd(); } });
+    if (AUTO()){ const o = AUTO() === "correct" ? ["debts","coins","notes","barter"] : ["barter","coins","debts","notes"]; z.forEach((x, i) => x.querySelector(".seat").append(A.$(`[data-id=${o[i]}]`))); syncZones(); }
+    await A.button("Open the exhibition", { disabled:true, bind:b => { lock = b; upd(); } });
+    const o = idsIn(".zone");
+    const s = (o[0] !== "barter" ? 0.5 : 0) + (o.indexOf("debts") < o.indexOf("coins") ? 0.5 : 0);
+    const nm = { coins:"Coins", barter:"Barter", notes:"Banknotes", debts:"Written debts" };
+    A.record("d1", { first:o[0], t:o.map(x => nm[x]).join(" → "), s });
+    A.$$(".dragitem").forEach(d => d.dataset.locked = 1);
+    await A.verdict(s, "Some of the earliest evidence of money is written records of debts, measured in silver, long before coins. There's no evidence of a society that ran mainly on swapping goods on the spot.");
+  } },
+
+/* 3 ─ money as debt ────────────────────────────────────────────────── */
+{ id:"L3", obj:"Money as debt", title:"What is the £1,000 in Maya's account?",
+  async play(){
+    A.scene(SCENES.phone());
+    A.panel(...A.head("Maya's banking app", "What is the £1,000 in Maya's account?", "Maya checks her app on the way to class. It shows a balance of £1,000."));
+    await choose("d1", [["cash","£1,000 in notes and coins the bank keeps for her"],["debt","A debt: the bank owes Maya £1,000"],["gold","A claim on £1,000 of the bank's gold"]], "debt",
+      "Her balance is an IOU: the bank owes Maya £1,000, which she can spend or withdraw. Nothing is set aside with her name on it. Most of the money we use is a record of who owes what.");
+  } },
+
+/* 4 ─ money without anything physical ─────────────────────────────── */
+{ id:"L4", obj:"Money without physical money", title:"Could a country run without notes and coins?",
+  async play(){
+    A.scene(SCENES.street());
+    A.panel(...A.head("The high street", "Could a country have a working money system with no notes or coins at all?", "Imagine every shop, wage and bill in the country, with no cash anywhere."));
+    await choose("d1", [["yes","Yes"],["no","No. Money has to exist as something physical"],["gold","Only if every unit is backed by gold"]], "yes",
+      "Money is above all a unit for measuring and recording what people owe. Prices, wages and debts can all be written and settled as account balances. Cash is just one form the unit takes.");
+  } },
+
+/* 5 ─ types of money ───────────────────────────────────────────────── */
+{ id:"L5", obj:"Types of money", title:"Who issued it?",
+  async play(){
+    A.scene(SCENES.sorting());
+    const b0 = zone("b0", 100, 230, 190, 112), b1 = zone("b1", 310, 230, 190, 112);
+    const counter = h("p",{class:"body", style:"font-weight:600"}, "");
+    A.panel(...A.head("Sorting room", "Who issued it?", "Each item arrives on the belt. Drag it into the right bin: money issued by the central bank, or by a commercial bank."), counter);
+    const items = [ ["£20 banknote",0], ["The balance in your banking app",1], ["Reserves banks keep at the central bank",0], ["Your savings account",1], ["A loan paid into your account",1] ];
+    const res = []; let resolver = null;
+    const slot = h("div",{style:"position:absolute;left:50%;top:15%;transform:translateX(-50%);max-width:60%;z-index:2"});
+    A.overlay().append(slot);
+    const ctl = dnd({ items:() => [...slot.querySelectorAll(".dragitem")], targets:() => [b0, b1], drop:(x, z) => { if (resolver){ const r = resolver; resolver = null; r(z.id === "b0" ? 0 : 1); } } });
+    for (let i = 0; i < items.length; i++){
+      counter.textContent = "Item " + (i + 1) + " of " + items.length;
+      const it = chipItem("i" + i, items[i][0]); it.classList.add("rollin"); it.style.fontSize = "14px";
+      slot.replaceChildren(it); ctl.refresh();
+      const t = token();
+      const bin = await new Promise((resolve, reject) => {
+        resolver = v => { if (!RUN || RUN.token !== t) return reject(new Abort()); resolve(v); };
+        if (AUTO()) setTimeout(() => resolver && resolver(AUTO() === "correct" ? items[i][1] : 0), 3);
+      });
+      res.push(bin); it.dataset.locked = 1; it.classList.remove("rollin"); it.classList.add("tobin" + bin);
+      const art = A.$("#bin" + bin + "art"); if (art){ art.classList.remove("binflash"); void art.getBBox; art.classList.add("binflash"); }
+      if (RUN.feedback){ const z = bin ? b1 : b0; z.style.background = bin === items[i][1] ? "rgba(215,242,95,.45)" : "rgba(217,83,79,.25)"; setTimeout(() => z.style.background = "", 500); }
+      await wait(520);
+    }
+    slot.replaceChildren(); counter.textContent = "Belt empty";
+    const s = res.filter((b, i) => b === items[i][1]).length / items.length;
+    A.record("d1", { c:res, t:items.map((x, i) => x[0] + " → " + (res[i] === 0 ? "central bank" : "commercial bank")).join("; "), s });
+    await A.verdict(s, "Banknotes and reserves are central bank money. The money in your app, your savings and any loan paid into your account are commercial bank money: an IOU from your bank, in the same unit (£).");
+  } },
+
+/* 6 ─ how banks create money ───────────────────────────────────────── */
+{ id:"L6", obj:"How banks create money", title:"The loan desk",
+  async play(){
+    A.scene(SCENES.bank());
+    A.panel(...A.head("The loan desk", "Ana runs a café and asks for a £10,000 loan for a new oven.", "You're on the loan desk. Her accounts look solid, so the loan is approved."));
+    await A.button("Stamp the application");
+    A.$("#stamp").classList.add("on");
+    await wait(600);
+    A.panel(h("span",{class:"tag lime"}, "Approved"), ...A.head(null, "The bank pays £10,000 into Ana's account. Where does that £10,000 come from?"));
+    await choose("d1", [["savings","Out of other customers' savings"],["reserves","Out of the bank's reserves at the central bank"],["created","It's newly created by the bank"]], "created",
+      "Banks don't lend out other people's savings or hand over their reserves. When a bank lends, it creates a brand-new deposit in the borrower's account. Loans create deposits.");
+    if (RUN.feedback){
+      A.$("#newchips").innerHTML = `<g class="chipgrow">${chips(395, 134, 2, "#9BCB7A")}</g><g class="chipgrow" style="animation-delay:.25s">${chips(475, 127, 2, "#8DB4DA")}</g>`;
+      await wait(700);
+    }
+    A.panel(h("span",{class:"tag"}, "The loan desk"), ...A.head(null, "After the loan, the total amount of money in the economy is…"));
+    await choose("d2", [["up","Higher"],["same","The same"],["down","Lower"]], "up",
+      "Nobody's balance went down, and Ana's went up by £10,000. So there's £10,000 more money in the economy. Most money is created this way, by banks lending.");
+  } },
+
+/* 7 ─ limits on lending ────────────────────────────────────────────── */
+{ id:"L7", obj:"Limits on bank lending", title:"What sets the limit?",
+  async play(){
+    A.scene(SCENES.chartboard());
+    A.panel(...A.head("Lending limits", "Banks create money when they lend, but not without limit. What sets the limit?", "Select every one you think applies."));
+    const items = [ ["savers","A saver must deposit the money before each loan",0], ["demand","Enough people want to borrow, and are likely to pay back",1],
+      ["ratio","A law that 10% of deposits must be kept in the vault",0], ["reserves","Having reserves to settle payments with other banks",1], ["capital","Capital rules: enough of its own funds to absorb losses",1] ];
+    const sel = new Set(); let lk;
+    const btns = items.map(([k, txt]) => h("button",{class:"opt check", "data-k":k, "aria-pressed":"false", onclick:()=>{ sel.has(k) ? sel.delete(k) : sel.add(k); const b = btns.find(x => x.dataset.k === k); b.classList.toggle("sel", sel.has(k)); b.setAttribute("aria-pressed", String(sel.has(k))); if (lk) lk.disabled = sel.size === 0; }}, h("span",{class:"k"}), h("span",{}, txt)));
+    A.add(h("div",{class:"opts"}, btns));
+    if (AUTO()) (AUTO() === "correct" ? ["demand","reserves","capital"] : ["savers","ratio"]).forEach(k => btns.find(b => b.dataset.k === k).click());
+    await A.button("Lock it in", { disabled: sel.size === 0, bind:b => lk = b });
+    btns.forEach(b => b.disabled = true);
+    const s = items.filter(([k,,ok]) => (sel.has(k) ? 1 : 0) === ok).length / items.length;
+    A.record("d1", { c:[...sel], t:items.filter(([k]) => sel.has(k)).map(x => x[1]).join(" · "), s });
+    if (RUN.feedback) btns.forEach(b => { b.classList.remove("sel"); const ok = items.find(x => x[0] === b.dataset.k)[2]; if (ok) b.classList.add("right"); else if (sel.has(b.dataset.k)) b.classList.add("wrong"); });
+    await A.verdict(s, "Banks don't wait for a saver's deposit, and the UK has no fixed reserve ratio. What limits them: whether lending is profitable and borrowers repay, having reserves to settle payments when the money is spent, and capital rules to absorb losses.");
+  } },
+
+/* 8 ─ central bank → bank money ────────────────────────────────────── */
+{ id:"L8", obj:"Central bank → bank money", title:"Follow the chain",
+  async play(){
+    A.scene(SCENES.centralbank());
+    const tray = h("div",{class:"tray"});
+    const chain = h("div",{class:"chain"}, h("div",{class:"link fixed"}, h("span",{class:"n"}, "1"), h("span",{}, "Central bank adds reserves")),
+      ...[2,3,4].map(i => h("div",{class:"link slot", "data-i":i}, h("span",{class:"n"}, String(i)), h("div",{class:"seat"}))));
+    A.panel(...A.head("The central bank", "Banks are short of reserves, and the central bank adds a lot more. What happens next?", "Drag the effects into the chain, in order."), chain, tray);
+    const tiles = [ ["rup","Interest rates rise"], ["cash","Banks hand the reserves to customers as cash"], ["rdn","Short-term interest rates fall"], ["lend","Banks lend more, creating new deposits"], ["prices","Prices fall straight away"], ["cheap","Loans get cheaper for households and firms"] ];
+    tiles.forEach(([id, l]) => tray.append(chipItem(id, l)));
+    const slots = () => A.$$(".link.slot");
+    let lock; const upd = () => { if (lock) lock.disabled = slots().some(x => !x.querySelector(".dragitem")); };
+    dnd({ items:() => A.$$(".dragitem"), targets:() => [...slots(), tray], drop:(it, z) => { placeInto(it, z, tray); upd(); } });
+    if (AUTO()){ const o = AUTO() === "correct" ? ["rdn","cheap","lend"] : ["cash","rup","prices"]; slots().forEach((x, i) => x.querySelector(".seat").append(A.$(`[data-id=${o[i]}]`))); }
+    await A.button("Set it in motion", { disabled:true, bind:b => { lock = b; upd(); } });
+    const o = idsIn(".link.slot"); const right = ["rdn","cheap","lend"];
+    const s = o.filter((x, i) => x === right[i]).length / 3;
+    const nm = Object.fromEntries(tiles);
+    A.record("d1", { c:o, t:o.map(x => nm[x]).join(" → "), s });
+    A.$$(".dragitem").forEach(d => d.dataset.locked = 1);
+    const links = A.$$(".link");
+    for (let i = 0; i < links.length; i++){ links[i].classList.add("fire"); if (RUN.feedback && i > 0) links[i].classList.add(o[i-1] === right[i-1] ? "ok" : "no"); await wait(260); }
+    await A.verdict(s, "More reserves make them cheaper to borrow, so short-term rates fall. That feeds into cheaper loans, more borrowing and more deposits: more bank money. (It works like this when reserves are scarce.)");
+  } },
+
+/* 9 ─ what the digital euro is ─────────────────────────────────────── */
+{ id:"L9", obj:"What the digital euro is", title:"Paying in Lisbon",
+  async play(){
+    A.scene(SCENES.cafe());
+    const blanks = [
+      { lead:"The digital euro would be issued by", opts:[["ecb","the European Central Bank"],["banks","commercial banks"],["tech","a private tech company"]], c:"ecb" },
+      { lead:", could be held by", opts:[["all","anyone"],["banksonly","banks only"],["govt","governments only"]], c:"all" },
+      { lead:", and one digital euro would be worth", opts:[["one","exactly €1"],["market","whatever the market decides"],["less","a bit less than €1"]], c:"one" },
+    ];
+    A.panel(...A.head("Café Lisboa", "The card reader offers a new option: pay with digital euro. Complete the sentence about it.", "Tap a gap, then choose what goes in it."));
+    const ans = [null, null, null]; let active = 0, lk;
+    const sent = h("p",{class:"sentence"});
+    const gaps = blanks.map((b, i) => h("button",{class:"gap", onclick:()=>{ active = i; draw(); }}, "______"));
+    blanks.forEach((b, i) => sent.append(b.lead + " ", gaps[i], i === 2 ? "." : ""));
+    const choices = h("div",{class:"opts"});
+    A.add(sent, choices);
+    const draw = () => {
+      gaps.forEach((g, i) => { g.classList.toggle("active", i === active); g.classList.toggle("filled", ans[i] != null); g.textContent = ans[i] != null ? blanks[i].opts.find(o => o[0] === ans[i])[1] : "______"; });
+      choices.replaceChildren(...blanks[active].opts.map(([k, txt], j) => h("button",{class:"opt" + (ans[active] === k ? " sel" : ""), onclick:()=>{ ans[active] = k; const nxt = ans.findIndex(x => x == null); if (nxt >= 0) active = nxt; draw(); }}, h("span",{class:"k"}, "ABC"[j]), h("span",{}, txt))));
+      if (lk) lk.disabled = ans.some(x => x == null);
+    };
+    draw();
+    if (AUTO()){ blanks.forEach((b, i) => ans[i] = AUTO() === "correct" ? b.c : b.opts[1][0]); draw(); }
+    await A.button("Lock it in", { disabled: ans.some(x => x == null), bind:b => lk = b });
+    gaps.forEach(g => g.disabled = true); choices.remove();
+    const s = blanks.filter((b, i) => ans[i] === b.c).length / 3;
+    A.record("d1", { c:ans, t:blanks.map((b, i) => b.opts.find(o => o[0] === ans[i])[1]).join(" · "), s });
+    if (RUN.feedback) gaps.forEach((g, i) => g.classList.add(ans[i] === blanks[i].c ? "right" : "wrong"));
+    await A.verdict(s, "The digital euro would be central bank money, like banknotes, but digital and open to everyone. It's a euro, not a new currency: no exchange rate, no price that moves.");
+  } },
+
+/* 10 ─ why a digital euro ──────────────────────────────────────────── */
+{ id:"L10", obj:"Why a digital euro", title:"Brief the minister",
+  async play(){
+    A.scene(SCENES.meeting());
+    const caseZ = zone("casez", 196, 196, 208, 124);
+    const packed = h("div",{class:"tray", id:"packed", style:"background:#F7F1E6"}, h("span",{class:"muted", style:"font-size:13px;width:100%"}, "In the briefcase (0 / 3)"));
+    const tray = h("div",{class:"tray"});
+    A.panel(...A.head("The finance ministers' meeting", "Why might the EU want a digital euro?", "The minister needs the three strongest reasons. Drag them into the briefcase."), packed, tray);
+    const ideas = [ ["control","Lets authorities control what people buy",0], ["online","Central bank money people can use online, where cash can't go",1], ["interest","Pays more interest than a bank account",0],
+      ["euro","One way to pay that works across the whole euro area",1], ["nocash","Means cash can be scrapped",0], ["offline","Can still work offline when the network is down",1] ];
+    ideas.forEach(([id, l]) => tray.append(chipItem(id, l)));
+    let lock;
+    const upd = () => { const n = packed.querySelectorAll(".dragitem").length; packed.firstChild.textContent = "In the briefcase (" + n + " / 3)";
+      A.$("#papers").innerHTML = Array.from({ length:n }, (_, i) => `<rect x="${236 + i * 40}" y="${214 - i * 3}" width="34" height="40" rx="3" fill="#FBF8F0" stroke="${O}" stroke-width="2" class="pop"/>`).join("");
+      if (lock) lock.disabled = n < 3; };
+    dnd({ items:() => A.$$(".dragitem"), targets:() => [caseZ, packed, tray], drop:(it, z) => {
+      if (z === tray){ tray.append(it); } else { const cur = [...packed.querySelectorAll(".dragitem")].filter(x => x !== it); if (cur.length >= 3) tray.append(cur[0]); packed.append(it); it.classList.add("pop"); }
+      upd(); } });
+    if (AUTO()){ (AUTO() === "correct" ? ["online","euro","offline"] : ["control","interest","nocash"]).forEach(id => packed.append(A.$(`[data-id=${id}]`))); }
+    await A.button("Close the briefcase", { disabled:true, bind:b => { lock = b; upd(); } });
+    const picked = [...packed.querySelectorAll(".dragitem")].map(d => d.dataset.id);
+    const good = Object.fromEntries(ideas.map(x => [x[0], x[2]]));
+    const s = picked.filter(id => good[id]).length / 3;
+    A.record("d1", { c:picked, t:picked.map(id => ideas.find(x => x[0] === id)[1]).join(" · "), s });
+    A.$$(".dragitem").forEach(d => d.dataset.locked = 1);
+    if (RUN.feedback) picked.forEach(id => A.$(`[data-id=${id}]`).classList.add(good[id] ? "ok" : "no"));
+    await A.verdict(s, "The case for it: keeping public money usable online as payments go digital, one option across the euro area on European infrastructure, and an offline mode. The proposal rules out controlling what you buy, would pay no interest, and is meant to sit alongside cash, not replace it.");
+  } },
+];
+const SCORED_LEVELS = LEVELS.filter(L => !L.unscored);
+
+/* =====================================================================
+   APP — rounds, saving, home, results, instructor dashboard
+   ===================================================================== */
+async function readJson(res){
+  const txt = await res.text();
+  try { return JSON.parse(txt); }
+  catch(e){ const err = new Error("not_json"); err.code = /<html|<!DOCTYPE/i.test(txt) ? "not_public" : "not_json"; throw err; }
+}
+async function doFetch(url, opts){ try { return await fetch(url, opts); } catch(e){ const err = new Error("network"); err.code = "network"; throw err; } }
+async function api(payload){
+  const res = await doFetch(CONFIG.SCRIPT_URL, { method:"POST", body: JSON.stringify(payload), redirect:"follow" });
+  const j = await readJson(res);
+  if (!j.ok){ const e = new Error(j.error || "error"); e.code = j.error || "error"; throw e; }
+  return j;
+}
+async function apiGet(params){
+  const u = new URL(CONFIG.SCRIPT_URL); for (const k in params) u.searchParams.set(k, params[k]);
+  const res = await doFetch(u.toString(), { redirect:"follow" });
+  const j = await readJson(res);
+  if (!j.ok){ const e = new Error(j.error || "error"); e.code = j.error || "error"; throw e; }
+  return j;
+}
+const LS = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+const SS = { get(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { sessionStorage.setItem(k, v); } catch(e){} }, del(k){ try { sessionStorage.removeItem(k); } catch(e){} } };
+const ERRORS = {
+  round_closed:"This round isn't open any more, so your answers weren't accepted. Ask your instructor.",
+  bad_code:"That code is too short. Use at least 3 letters or numbers.",
+  wrong_password:"That password doesn't match the one in the Google Apps Script.",
+  password_not_set:"The live Apps Script still has the password CHANGE-ME. After changing it in Code.gs, publish a new version: Deploy → Manage deployments → pencil icon → Version: New version → Deploy.",
+  not_public:"Google sent back a sign-in page instead of quiz data. In Apps Script, the deployment's “Who has access” must be “Anyone”. Fix it under Deploy → Manage deployments → pencil icon.",
+  not_json:"The Web app URL answered, but not with quiz data. Check that the URL in index.html is the Web app URL ending in /exec.",
+  network:"Couldn't reach the Apps Script. Check your internet connection and that the Web app URL in index.html is copied exactly.",
+  unknown_action:"The Apps Script is reachable but isn't running the quiz code. Paste Code.gs in, save, and publish a new version.",
+};
+const errText = e => ERRORS[e && e.code] || ("The quiz server returned an error" + (e && e.code ? " (" + e.code + ")" : "") + ". Try again.");
+const pct = x => x == null ? "—" : Math.round(x * 100) + "%";
+const deltaText = d => { if (d == null || isNaN(d)) return "—"; const p = Math.round(d * 100); return (p > 0 ? "+" : "") + p + " pts"; };
+const fmtDate = s => { try { return new Date(s).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); } catch(e){ return ""; } };
+const clone = o => JSON.parse(JSON.stringify(o || {}));
+
+function summarise(att){
+  if (!att || !att.answers) return null;
+  const per = {}; let sum = 0, n = 0;
+  for (const L of SCORED_LEVELS){ const s = levelScore(att.answers[L.id]); per[L.id] = s; if (s != null){ sum += s; n++; } }
+  return { per, score: n ? sum / SCORED_LEVELS.length : null, answered:n, complete: !!att.completedAt };
+}
+
+/* ------------------------------------------------------------------ state */
+const S = { phase: CONNECTED ? "closed" : "pre", phaseLoaded: !CONNECTED, code:null, my:null, remote:null, view:"home", run:null, err:"",
+  sync:"idle", admin:false, key:null, all:[], loadedAt:null, loading:false, detail:null };
+const app = document.getElementById("app");
+const recKey = c => "mwq2.rec." + c;
+function persist(){ if (S.code && S.my) LS.set(recKey(S.code), S.my); }
+function cleanCode(c){ return String(c || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 20); }
+function displayName(a){ return a.label ? a.label + " · " + a.id : a.id; }
+
+let writeQ = Promise.resolve();
+function sendRound(round, completed){
+  if (!S.my || !S.my[round]) return Promise.resolve();
+  persist();
+  if (!CONNECTED) { if (completed) S.sync = "ok"; return Promise.resolve(); }
+  const r = S.my[round]; const sm = summarise(r);
+  const payload = { action:"save", code:S.code, name:S.my.name || "", round, completed:!!completed,
+    answers:r.answers || {}, conf:{}, scores: sm ? sm.per : {}, score: sm ? sm.score : null };
+  writeQ = writeQ.then(() => api(payload)).then(() => {
+    if (completed){ S.sync = "ok"; }
+    S.err = "";
+  }).catch(e => {
+    S.err = errText(e) + (e && e.code === "round_closed" ? "" : " Your answers are kept on this device.");
+    if (completed) S.sync = "failed";
+    if (S.view === "done") render();
+  });
+  return writeQ;
+}
+
+/* ------------------------------------------------------------------ routing */
+async function loadPhase(){
+  if (!CONNECTED) return;
+  try { const j = await apiGet({ action:"phase" }); const changed = j.phase !== S.phase || !S.phaseLoaded; S.phase = j.phase; S.phaseLoaded = true; if (changed && S.view === "home") render(); }
+  catch(e){ if (!S.phaseLoaded){ S.phaseLoaded = true; S.err = errText(e); if (S.view === "home") render(); } }
+}
+function route(){
+  if (S.view === "play") return;
+  if (location.hash === "#teacher"){ S.view = S.key != null ? "dash" : "login"; if (S.key) loadResults(); }
+  else if (["login","dash","detail"].includes(S.view)) S.view = "home";
+  render();
+}
+function boot(){
+  const saved = LS.get("mwq2.code");
+  if (saved){ S.code = saved; S.my = LS.get(recKey(saved)) || { code:saved }; }
+  const k = SS.get("mwq2.key"); if (k){ S.key = k; S.admin = true; }
+  window.addEventListener("hashchange", route);
+  route(); loadPhase();
+  setInterval(() => { if (S.view === "home") loadPhase(); if (S.view === "dash" && document.visibilityState === "visible") loadResults(true); }, 30000);
+}
+function render(){
+  app.replaceChildren();
+  const v = S.view;
+  if (v === "play") app.append(viewPlay());
+  else if (v === "done") app.append(viewDone());
+  else if (v === "login") app.append(viewLogin());
+  else if (v === "dash") app.append(viewDash());
+  else if (v === "detail") app.append(viewDetail());
+  else app.append(viewHome());
+  window.scrollTo({ top:0 });
+}
+function setupNotice(){
+  const bad = CONFIG.SCRIPT_URL && CONFIG.SCRIPT_URL !== "PASTE_YOUR_WEB_APP_URL_HERE";
+  return h("div",{class:"notice"}, h("b",{}, "Not connected yet. "), bad
+    ? "The URL in index.html isn't a Web app URL. It should start with https://script.google.com/macros/s/ and end with /exec. It currently reads: " + CONFIG.SCRIPT_URL.slice(0, 80)
+    : "This copy isn't linked to your Google Sheet, so nothing is saved. Paste your Web app URL into the SETTINGS line near the top of the page's code.");
+}
+
+/* ------------------------------------------------------------------ home */
+function viewHome(){
+  const col = h("div",{class:"col stack"});
+  col.append(h("div",{class:"brand"}, h("span",{class:"pill dark"}, "LSE workshop")));
+  if (!CONNECTED) col.append(setupNotice());
+  const phase = S.phase;
+  const card = h("div",{class:"card stack"});
+  if (!S.phaseLoaded) card.append(h("p",{class:"muted"}, "Loading…"));
+  else if (phase === "closed"){
+    card.append(h("h2",{}, "Closed"),
+      h("p",{class:"muted"}, "This page updates automatically when a round opens."),
+      h("button",{class:"btn ghost small", style:"align-self:flex-start", onclick:()=>loadPhase()}, "Refresh"));
+  } else {
+    const att = S.my && S.my[phase]; const done = att && att.completedAt;
+    const doneN = att && att.answers ? LEVELS.filter(L => att.answers[L.id]).length : 0;
+    card.append(h("h2",{}, phase === "pre" ? "Round 1" : "Round 2"),
+      h("p",{class:"muted"}, done ? "You have completed this round." : phase === "pre" ? "Answers are not shown in this round." : "Answers and explanations are shown after each question."));
+    if (!done){
+      const codeIn = h("input",{type:"text",id:"code",maxlength:"20",autocomplete:"off",autocapitalize:"characters",value:S.code || ""});
+      const nameIn = h("input",{type:"text",id:"name",maxlength:"60",autocomplete:"off",value:(S.my && S.my.name) || ""});
+      const msg = h("p",{class:"err",hidden:true});
+      card.append(h("div",{}, h("label",{class:"lbl",for:"code"}, "Code"), codeIn, h("p",{class:"muted",style:"font-size:13px;margin-top:6px"}, "Use the same code in both rounds.")),
+        h("div",{}, h("label",{class:"lbl",for:"name"}, "Name (optional)"), nameIn), msg,
+        h("button",{class:"btn full", onclick:()=>{
+          const code = cleanCode(codeIn.value);
+          if (code.length < 3){ msg.hidden = false; msg.textContent = "Enter a code of at least 3 letters or numbers."; codeIn.focus(); return; }
+          if (code !== S.code){ S.code = code; S.my = LS.get(recKey(code)) || { code }; }
+          S.my.name = nameIn.value.trim().slice(0, 60); LS.set("mwq2.code", code);
+          startRound(phase, false);
+        }}, doneN ? "Continue" : "Start"),
+        h("p",{class:"muted",style:"font-size:12px"}, "Responses are visible to the instructor only."));
+    } else if (phase === "post") card.append(h("button",{class:"btn full", onclick:()=>{ S.view = "done"; render(); }}, "View results"));
+  }
+  col.append(card);
+  col.append(h("p",{class:"muted",style:"font-size:13px;text-align:center"}, h("a",{href:"#teacher"}, "Instructor")));
+  return col;
+}
+
+/* ------------------------------------------------------------------ playing */
+function startRound(phase, preview){
+  const prev = !preview && S.my && S.my[phase] && !S.my[phase].completedAt ? S.my[phase] : null;
+  S.run = { phase, preview, feedback: phase === "post" || preview, answers: prev ? clone(prev.answers) : {}, xp: (prev && prev.xp) || 0,
+    startedAt: (prev && prev.startedAt) || new Date().toISOString(), idx:0 };
+  while (S.run.idx < LEVELS.length && S.run.answers[LEVELS[S.run.idx].id]) S.run.idx++;
+  if (S.run.idx >= LEVELS.length) S.run.idx = 0;
+  if (!preview){ S.my[phase] = Object.assign({}, S.my[phase] || {}, { startedAt:S.run.startedAt, answers:S.run.answers }); persist(); }
+  S.view = "play"; render();
+}
+function commitRun(){
+  const r = S.run; if (!r || r.preview) return;
+  S.my[r.phase] = Object.assign({}, S.my[r.phase], { answers:r.answers, xp:r.xp });
+  sendRound(r.phase, false);
+}
+function exitRun(){
+  const r = S.run; RUN = null;
+  if (r && !r.preview) commitRun();
+  S.run = null; S.view = r && r.preview && S.admin ? "dash" : "home"; render();
+}
+function viewPlay(){
+  const r = S.run;
+  const skip = r.preview ? h("button",{class:"btn ghost small", onclick:()=>{ RUN = null; S.run.idx = (S.run.idx + 1) % LEVELS.length; render(); }}, "Skip") : null;
+  P.scene = h("div",{class:"scene"}); P.panel = h("div",{class:"panel"});
+  const frame = h("div",{class:"frame"}, P.scene, P.panel);
+  P.root = frame;
+  const wrap = h("div",{class:"player"},
+    h("div",{class:"ptop"}, h("button",{class:"xbtn","aria-label":"Save and exit", onclick:exitRun}, "×"),
+      h("div",{class:"prog","aria-label":"Question " + (r.idx + 1) + " of " + LEVELS.length}, LEVELS.map((_, i) => h("i",{class: i < r.idx ? "done" : i === r.idx ? "now" : ""}))),
+      skip || h("span",{class:"qcount"}, (r.idx + 1) + " of " + LEVELS.length)),
+    r.preview ? h("p",{class:"preview-note"}, "Preview · answers shown · nothing saved") : null,
+    h("div",{class:"pbody"}, frame));
+  setTimeout(() => playLevel(LEVELS[r.idx]), 0);
+  return wrap;
+}
+async function playLevel(L){
+  RUN = { token:Symbol(L.id), LV:{}, feedback:S.run.feedback };
+  try {
+    await L.play.call(L);
+    S.run.answers[L.id] = RUN.LV;
+    commitRun();
+    RUN = null;
+    if (S.run.idx === LEVELS.length - 1) return finishRound();
+    S.run.idx++; render();
+  } catch(e){
+    if (e instanceof Abort) return;
+    console.error(e);
+    A.panel(h("div",{class:"err"}, "Something went wrong on this question. Your earlier answers are saved."), h("button",{class:"btn full", onclick:exitRun}, "Back to start"));
+  }
+}
+function finishRound(){
+  const r = S.run;
+  if (!r.preview){
+    S.my[r.phase] = Object.assign({}, S.my[r.phase], { answers:r.answers, xp:r.xp, completedAt:new Date().toISOString() });
+    S.sync = CONNECTED ? "sending" : "ok"; S.view = "done";
+    sendRound(r.phase, true).then(() => { if (S.view === "done") render(); });
+    if (r.phase === "post" && !(S.my.pre && S.my.pre.completedAt) && CONNECTED)
+      apiGet({ action:"mine", code:S.code }).then(j => { S.remote = j.rounds || null; if (S.view === "done") render(); }).catch(() => {});
+  } else { S.view = S.admin ? "dash" : "home"; S.lastPreview = summarise({ answers:r.answers, completedAt:1 }); }
+  S.run = null; render();
+}
+
+/* ------------------------------------------------------------------ done */
+function syncBox(round){
+  if (!CONNECTED) return setupNotice();
+  if (S.sync === "sending") return h("div",{class:"notice"}, "Sending your answers…");
+  if (S.sync === "failed") return h("div",{class:"err stack",style:"gap:10px"}, h("span",{}, S.err || "Your answers didn't send."),
+    h("button",{class:"btn small", style:"align-self:flex-start", onclick:()=>{ S.sync = "sending"; render(); sendRound(round, true).then(() => render()); }}, "Try sending again"));
+  return null;
+}
+function hbars(rows){ return h("div",{class:"bars"}, rows.map(r => h("div",{class:"bar-row"}, h("span",{class:"lab"}, r.label), h("div",{class:"track"}, hbar(r.a, "var(--gold)"), hbar(r.b, "var(--green)"))))); }
+function hbar(v, color){ return h("div",{class:"hbar"}, h("div",{class:"bg"}, h("div",{class:"fill", style:"width:" + (v == null ? 0 : Math.round(v * 100)) + "%;background:" + color})), h("span",{class:"v"}, v == null ? "—" : pct(v))); }
+function legend(a, b){ return h("div",{class:"legend"}, h("span",{}, h("i",{style:"background:var(--gold)"}), a), h("span",{}, h("i",{style:"background:var(--green)"}), b)); }
+function viewDone(){
+  const col = h("div",{class:"col stack"});
+  col.append(h("div",{class:"brand"}, h("span",{class:"pill dark"}, "LSE workshop")));
+  const post = summarise(S.my && S.my.post);
+  let pre = summarise(S.my && S.my.pre);
+  if ((!pre || !pre.complete) && S.remote && S.remote.pre && S.remote.pre.completed) pre = { complete:true, score:S.remote.pre.score, per:S.remote.pre.scores || {} };
+  if (!post || !post.complete){
+    col.append(h("div",{class:"card stack"}, h("h2",{}, "Round 1 complete"), syncBox("pre"),
+      h("p",{class:"muted"}, "Your answers have been recorded. Round 2 opens at the end of the workshop; use the same code (" + S.code + ")."),
+      h("button",{class:"btn ghost", onclick:()=>{ S.view = "home"; render(); }}, "Back to start")));
+    return col;
+  }
+  const d = pre && pre.complete ? post.score - pre.score : null;
+  col.append(h("div",{class:"card stack"}, h("h2",{}, "Results"), syncBox("post"),
+    h("div",{class:"row",style:"gap:22px;align-items:flex-end"},
+      h("div",{}, h("div",{class:"big muted"}, pre && pre.complete ? pct(pre.score) : "—"), h("span",{class:"muted"}, "Round 1")),
+      h("div",{class:"big",style:"color:var(--gold)","aria-hidden":"true"}, "→"),
+      h("div",{}, h("div",{class:"big"}, pct(post.score)), h("span",{class:"muted"}, "Round 2")),
+      d != null ? h("span",{class:"pill " + (d >= 0 ? "green" : "")}, deltaText(d)) : null),
+    h("p",{class:"muted"}, pre && pre.complete ? "Round 1 and round 2 compared." : "No completed round 1 found for code " + S.code + ".")));
+  col.append(h("div",{class:"card stack"}, h("h3",{}, "By question"), hbars(SCORED_LEVELS.map(L => ({ label:L.obj, a: pre && pre.complete ? pre.per[L.id] : null, b: post.per[L.id] }))), legend("Round 1","Round 2")));
+  col.append(h("button",{class:"btn ghost", onclick:()=>{ S.view = "home"; render(); }}, "Back to start"));
+  return col;
+}
+
+/* ------------------------------------------------------------------ instructor */
+function viewLogin(){
+  const pw = h("input",{type:"password",id:"pw",autocomplete:"current-password"});
+  const msg = h("p",{class:"err",hidden:!S.err}, S.err);
+  const go = async () => {
+    if (!CONNECTED){ S.admin = true; S.key = ""; S.view = "dash"; render(); return; }
+    const k = pw.value.trim(); if (!k){ msg.hidden = false; msg.textContent = "Type your instructor password."; return; }
+    S.err = ""; msg.hidden = true;
+    try { const j = await api({ action:"results", key:k }); S.key = k; S.admin = true; SS.set("mwq2.key", k); applyResults(j); S.view = "dash"; render(); }
+    catch(e){ msg.hidden = false; msg.textContent = errText(e); }
+  };
+  pw.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  return h("div",{class:"col stack"}, h("div",{class:"brand"}, h("span",{class:"pill dark"}, "LSE workshop · Instructor")),
+    !CONNECTED ? setupNotice() : null,
+    h("div",{class:"card stack"}, h("h1",{style:"font-size:30px"}, "Class results"),
+      CONNECTED ? h("div",{}, h("label",{class:"lbl",for:"pw"}, "Instructor password"), pw, h("p",{class:"muted",style:"font-size:13px;margin-top:6px"}, "The password you set in the Google Apps Script.")) : h("p",{class:"muted"}, "Once connected you'll sign in here."),
+      msg, h("div",{class:"row"}, h("button",{class:"btn", onclick:go}, CONNECTED ? "Open dashboard" : "See the empty dashboard"), h("a",{href:"#"}, "Back to the quiz"))));
+}
+function applyResults(j){
+  S.phase = j.phase || S.phase; S.phaseLoaded = true;
+  const by = {};
+  for (const r of (j.rows || [])){
+    const a = by[r.code] || (by[r.code] = { id:r.code, label:"" });
+    if (r.name) a.label = r.name;
+    a[r.round] = { answers:r.answers || {}, completedAt: r.completed ? (r.updatedAt || true) : null, startedAt:r.startedAt };
+    if (!a.updatedAt || (r.updatedAt && r.updatedAt > a.updatedAt)) a.updatedAt = r.updatedAt;
+  }
+  S.all = Object.values(by); S.loadedAt = new Date();
+}
+async function loadResults(quiet){
+  if (!CONNECTED || S.loading) return;
+  S.loading = true; if (!quiet && S.view === "dash") render();
+  try { applyResults(await api({ action:"results", key:S.key })); S.err = ""; }
+  catch(e){ if (e && (e.code === "wrong_password" || e.code === "password_not_set")){ SS.del("mwq2.key"); S.key = null; S.admin = false; S.err = errText(e); S.view = "login"; } else S.err = errText(e); }
+  S.loading = false; if (S.view === "dash" || S.view === "login") render();
+}
+async function setPhase(p){
+  if (!CONNECTED){ S.phase = p; render(); return; }
+  const old = S.phase; S.phase = p; render();
+  try { await api({ action:"setPhase", key:S.key, phase:p }); } catch(e){ S.phase = old; S.err = "Couldn't change the round: " + errText(e); render(); }
+}
+function classStats(){
+  const rows = S.all.map(att => ({ id:att.id, name:displayName(att), pre:summarise(att.pre), post:summarise(att.post), att }));
+  const preDone = rows.filter(r => r.pre && r.pre.complete), postDone = rows.filter(r => r.post && r.post.complete);
+  const paired = rows.filter(r => r.pre && r.pre.complete && r.post && r.post.complete);
+  const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+  return { rows, preDone, postDone, paired, preAvg: avg(preDone.map(r => r.pre.score)), postAvg: avg(postDone.map(r => r.post.score)),
+    gain: avg(paired.map(r => r.post.score - r.pre.score)),
+    perL: SCORED_LEVELS.map(L => ({ label:L.obj, a: avg(preDone.map(r => r.pre.per[L.id]).filter(x => x != null)), b: avg(postDone.map(r => r.post.per[L.id]).filter(x => x != null)) })) };
+}
+function tileR(v, lab, cls){ return h("div",{class:"tileR"}, h("b",{class:cls || ""}, v), h("span",{}, lab)); }
+function cellR(s){ if (!s) return "—"; if (!s.complete) return "In progress (" + s.answered + "/" + SCORED_LEVELS.length + ")"; return pct(s.score); }
+function stanceOf(att, key){ const x = att[key] && att[key].completedAt && att[key].answers && att[key].answers.L10 && att[key].answers.L10.stance; return x || null; }
+function viewDash(){
+  const st = classStats();
+  const col = h("div",{class:"col wide stack"});
+  col.append(h("div",{class:"brand"}, h("span",{class:"pill dark"}, "LSE workshop · Instructor"), h("div",{class:"row"},
+    h("button",{class:"btn ghost small", disabled:S.loading, onclick:()=>loadResults()}, S.loading ? "Refreshing…" : "Refresh"),
+    h("button",{class:"btn ghost small", onclick:()=>startRound(S.phase === "post" ? "post" : "pre", true)}, "Preview"),
+    h("button",{class:"btn ghost small", onclick:()=>{ SS.del("mwq2.key"); S.key = null; S.admin = false; location.hash = ""; }}, "Sign out"))));
+  if (!CONNECTED) col.append(setupNotice());
+  col.append(h("div",{class:"stack",style:"gap:4px"}, h("span",{class:"eyebrow"}, "Instructor"), h("h1",{style:"font-size:34px"}, "Class results"),
+    S.loadedAt ? h("p",{class:"muted",style:"font-size:13px"}, "Updated " + S.loadedAt.toLocaleTimeString() + " · refreshes every 30 seconds") : null));
+  if (S.lastPreview){ col.append(h("div",{class:"notice"}, "Preview finished: " + pct(S.lastPreview.score) + ". Nothing was saved.")); S.lastPreview = null; }
+  col.append(h("div",{class:"card row",style:"justify-content:space-between"},
+    h("div",{}, h("h3",{}, "What students see now"), h("p",{class:"muted",style:"font-size:14px"}, "Students' pages pick up the change within 30 seconds.")),
+    h("div",{class:"seg3",role:"group"}, [["closed","Closed"],["pre","Round 1 open"],["post","Round 2 open"]].map(([k, lab]) =>
+      h("button",{class:S.phase === k ? "sel" : "", "aria-pressed":String(S.phase === k), onclick:()=>setPhase(k)}, lab)))));
+  if (S.err) col.append(h("div",{class:"err"}, S.err));
+  col.append(h("div",{class:"tilesR"},
+    tileR(String(st.rows.length), "students started"), tileR(st.preDone.length + " / " + st.postDone.length, "finished round 1 / round 2"),
+    tileR(pct(st.preAvg), "average, round 1"), tileR(pct(st.postAvg), "average, round 2"),
+    tileR(st.paired.length ? deltaText(st.gain) : "—", "average gain (" + st.paired.length + " played both)", st.gain > 0 ? "up" : st.gain < 0 ? "down" : "")));
+  if (!st.rows.length){ col.append(h("div",{class:"empty stack"}, h("h3",{}, "No answers yet"), h("p",{class:"muted"}, "Share the link, open round 1, and results appear here level by level, matched by each student's code."))); return col; }
+  col.append(h("div",{class:"card stack"}, h("div",{class:"row",style:"justify-content:space-between"}, h("h3",{}, "Which levels landed"), legend("Round 1 average","Round 2 average")), hbars(st.perL)));
+  const share = (rows, key, fn) => { const xs = rows.map(r => fn(r.att[key] && r.att[key].answers)).filter(x => x != null); return xs.length ? xs.filter(Boolean).length / xs.length : null; };
+  const moe = a => a && a.L1 && a.L1.d1 ? a.L1.d1.first === "moe" : null;
+  const bart = a => a && a.L2 && a.L2.d1 ? a.L2.d1.first === "barter" : null;
+  const vault = a => a && a.L3 && a.L3.d1 ? a.L3.d1.c === "cash" : null;
+  const saverFirst = a => a && a.L7 && a.L7.d1 && Array.isArray(a.L7.d1.c) ? a.L7.d1.c.includes("savers") : null;
+  const savings = a => a && a.L6 && a.L6.d1 ? a.L6.d1.c === "savings" : null;
+  const physical = a => a && a.L4 && a.L4.d1 ? a.L4.d1.c !== "yes" : null;
+  const misRow = (lab, fn) => h("div",{class:"bar-row"}, h("span",{class:"lab"}, lab), h("div",{class:"track"}, hbar(share(st.preDone, "pre", fn), "var(--gold)"), hbar(share(st.postDone, "post", fn), "var(--green)")));
+  col.append(h("div",{class:"card stack"}, h("div",{class:"row",style:"justify-content:space-between"}, h("h3",{}, "Common beliefs: share of students who…"), legend("Round 1","Round 2")),
+    h("div",{class:"bars"}, misRow("ranked “medium of exchange” as money's most important job", moe), misRow("put barter first in money's history", bart),
+      misRow("think their bank balance is cash kept for them", vault), misRow("think money needs a physical form", physical), misRow("think loans come from other customers' savings", savings),
+      misRow("think a saver must deposit before each loan", saverFirst))));
+  const open = id => { S.detail = id; S.view = "detail"; render(); };
+  col.append(h("div",{class:"stack"}, h("div",{class:"row",style:"justify-content:space-between"}, h("h3",{}, "Every student"), h("button",{class:"btn ghost small", onclick:exportCsv}, "Download CSV")),
+    h("div",{class:"tbl"}, h("table",{}, h("thead",{}, h("tr",{}, ["Student","Round 1","Round 2","Change","Last saved"].map(t => h("th",{}, t)))),
+      h("tbody",{}, st.rows.sort((x, y) => x.name.localeCompare(y.name)).map(r => {
+        const d = r.pre && r.pre.complete && r.post && r.post.complete ? r.post.score - r.pre.score : null;
+        return h("tr",{class:"click", tabindex:"0", onclick:()=>open(r.id), onkeydown:e => { if (e.key === "Enter") open(r.id); }},
+          h("td",{}, r.name), h("td",{class:"n"}, cellR(r.pre)), h("td",{class:"n"}, cellR(r.post)),
+          h("td",{class:"n " + (d > 0 ? "up" : d < 0 ? "down" : "")}, d == null ? "—" : deltaText(d)), h("td",{class:"muted"}, r.att.updatedAt ? fmtDate(r.att.updatedAt) : ""));
+      })))),
+    h("p",{class:"muted",style:"font-size:13px"}, "Tap a student to see every decision side by side. Rows are matched by the code students typed, so a typo shows as two students.")));
+  return col;
+}
+function describeLevel(L, ans){
+  if (!ans) return h("p",{class:"muted"}, "Not played");
+  if (L.unscored) return h("p",{}, (ans.text && ans.text.t) || "(skipped)");
+  return h("ol",{class:"steps"}, Object.keys(ans).sort().map(k => { const v = ans[k]; return h("li",{}, (v.s == null ? "" : v.s >= 1 ? "✓ " : v.s > 0 ? "◐ " : "✗ "), v.t || "—"); }));
+}
+function viewDetail(){
+  const att = S.all.find(a => a.id === S.detail);
+  const col = h("div",{class:"col wide stack"});
+  col.append(h("button",{class:"btn ghost small",style:"align-self:flex-start", onclick:()=>{ S.view = "dash"; render(); }}, "← All students"));
+  if (!att){ col.append(h("p",{}, "This student's record isn't available.")); return col; }
+  const pre = summarise(att.pre), post = summarise(att.post);
+  col.append(h("div",{class:"card stack"}, h("span",{class:"eyebrow"}, "Student"), h("h2",{}, displayName(att)),
+    h("div",{class:"tilesR"}, tileR(cellR(pre), "round 1"), tileR(cellR(post), "round 2"), tileR(pre && post && pre.complete && post.complete ? deltaText(post.score - pre.score) : "—", "change"))));
+  for (const L of LEVELS){
+    const side = (key, s) => h("div",{class:"tileR stack",style:"gap:6px"},
+      h("span",{class:"eyebrow",style:"color:var(--muted)"}, (key === "pre" ? "Round 1" : "Round 2") + (s && s.per[L.id] != null ? " · " + pct(s.per[L.id]) : "")),
+      describeLevel(L, att[key] && att[key].answers && att[key].answers[L.id]));
+    col.append(h("div",{class:"card stack",style:"gap:10px"}, h("span",{class:"eyebrow"}, L.obj), h("h3",{}, L.title), h("div",{class:"detail-grid"}, side("pre", pre), side("post", post))));
+  }
+  return col;
+}
+function exportCsv(){
+  const st = classStats();
+  const esc = v => { let s = v == null ? "" : String(v); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const head = ["Code","Name","Round 1 %","Round 2 %","Change (pts)"].concat(SCORED_LEVELS.flatMap(L => [L.obj + " (R1)", L.obj + " (R2)"]));
+  const lines = [head.map(esc).join(",")];
+  for (const r of st.rows){
+    const P1 = r.pre && r.pre.complete ? r.pre : null, P2 = r.post && r.post.complete ? r.post : null;
+    const row = [r.id, r.att.label || "", P1 ? Math.round(P1.score * 100) : "", P2 ? Math.round(P2.score * 100) : "", P1 && P2 ? Math.round((P2.score - P1.score) * 100) : ""];
+    for (const L of SCORED_LEVELS){ row.push(P1 && P1.per[L.id] != null ? Math.round(P1.per[L.id] * 100) : ""); row.push(P2 && P2.per[L.id] != null ? Math.round(P2.per[L.id] * 100) : ""); }
+    const g = (k, lv, f) => { const a = r.att[k] && r.att[k].answers && r.att[k].answers[lv]; return a && a[f] ? a[f].t : ""; };
+    lines.push(row.map(esc).join(","));
+  }
+  const blob = new Blob(["﻿" + lines.join("\n")], { type:"text/csv;charset=utf-8" });
+  const a = h("a",{ href:URL.createObjectURL(blob), download:"money-workshop-results.csv" });
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+boot();
+</script>
+</body>
+</html>
