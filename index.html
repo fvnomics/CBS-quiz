@@ -182,7 +182,8 @@ tr.click:hover td{background:var(--card-2)}
 @keyframes float{50%{transform:translateY(-6px)}}
 .bigphone .sc{height:100%;border-radius:18px;background:#F8F5EF;display:flex;flex-direction:column;align-items:center;padding:26px 10px;gap:6px}
 .bigphone small{font-size:11px;font-weight:700;color:var(--muted)}
-.bigphone b{font-family:var(--display);font-size:30px}
+.bigphone b{font-family:var(--display);font-size:24px;white-space:nowrap;letter-spacing:-.01em}
+.bigphone small{text-align:center}
 .bigphone .rows i{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:9px}
 .reveal{position:absolute;left:calc(50% + 70px);top:150px;width:110px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;opacity:0}
 .reveal img{width:72px;height:72px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.3))}
@@ -314,12 +315,12 @@ tr.click:hover td{background:var(--card-2)}
 
 /* 8 chain */
 .plaza{background:linear-gradient(#DCE6EE,#E9EFF3 70%,#C9C2B3 70%)}
-.cbank{position:absolute;left:12px;top:22px;width:110px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.cbank img{width:92px;height:92px;filter:drop-shadow(0 12px 10px rgba(0,0,0,.25))}
+.cbank{position:absolute;left:-8px;top:14px;width:110px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cbank img{width:84px;height:84px;filter:drop-shadow(0 12px 10px rgba(0,0,0,.25))}
 .cbank span{font-family:var(--display);font-weight:700;font-size:12px;background:#fff;border-radius:999px;padding:2px 9px}
-.track{position:absolute;left:66px;top:132px;bottom:26px;width:6px;border-radius:3px;background:#B8C3CC}
+.track{position:absolute;left:40px;top:150px;bottom:26px;width:6px;border-radius:3px;background:#B8C3CC}
 .track i{position:absolute;left:0;top:0;width:100%;height:0;border-radius:3px;background:var(--gold);transition:height .5s linear}
-.nodes{position:absolute;left:28px;right:14px;top:132px;bottom:18px;display:grid;grid-template-rows:repeat(3,1fr);gap:8px}
+.nodes{position:absolute;left:28px;right:14px;top:150px;bottom:18px;display:grid;grid-template-rows:repeat(3,1fr);gap:8px}
 .node{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:16px;align-items:center}
 .node .dot{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #B8C3CC;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:13px;z-index:1;transition:all .3s}
 .node .slot{min-height:46px;border:2px dashed #A9B6C2;border-radius:14px;background:rgba(255,255,255,.55);display:flex;align-items:center;padding:4px}
@@ -327,7 +328,7 @@ tr.click:hover td{background:var(--card-2)}
 .node.lit .dot{background:var(--gold);border-color:#C9971F;transform:scale(1.15)}
 .node.ok .slot{border-color:var(--green);background:var(--green-2)}.node.no .slot{border-color:var(--red);background:var(--red-2)}
 .node .slot.hover,.node .slot.ready{border-color:var(--gold);background:var(--gold-2)}
-.pulseball{position:absolute;left:55px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF2B8,#E2B33C);box-shadow:0 0 18px 6px rgba(226,179,60,.5);z-index:3;opacity:0}
+.pulseball{position:absolute;left:29px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF2B8,#E2B33C);box-shadow:0 0 18px 6px rgba(226,179,60,.5);z-index:3;opacity:0}
 
 /* 9 cafe */
 .cafe{background:linear-gradient(#EFE2CE,#E6D3B8)}
@@ -336,12 +337,12 @@ tr.click:hover td{background:var(--card-2)}
 .barista{position:absolute;right:26px;top:66px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .barista .av{width:70px;height:70px;border-radius:50%;background:#F3DCCB;box-shadow:0 0 0 4px #FBF6EC;overflow:hidden}
 .barista span{font-family:var(--display);font-weight:600;font-size:12px;background:#FBF6EC;border-radius:999px;padding:2px 9px}
-.reader{position:absolute;left:50%;top:70px;width:150px;margin-left:-110px;height:200px;border-radius:22px;background:#2B2A28;padding:10px;box-shadow:0 18px 26px -14px rgba(0,0,0,.55);transform:rotate(-3deg)}
-.reader .sc{height:118px;border-radius:12px;background:#E7EEF7;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#2F3E5C}
+.reader{position:absolute;left:50%;top:70px;width:150px;margin-left:-110px;height:auto;border-radius:22px;background:#2B2A28;padding:10px;box-shadow:0 18px 26px -14px rgba(0,0,0,.55);transform:rotate(-3deg)}
+.reader .sc{height:auto;min-height:150px;border-radius:12px;background:#E7EEF7;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:10px;font-weight:700;color:#2F3E5C}
 .reader .sc b{font-family:var(--display);font-size:20px;color:#111}
 .reader .sc .row2{display:flex;justify-content:space-between;gap:6px;border-top:1px solid #CBD7E6;padding-top:3px}
 .reader .sc .row2 em{font-style:normal;color:#111;text-align:right;transition:color .3s}
-.reader .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px}
+.reader .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px;padding-bottom:4px}
 .reader .keys i{height:12px;border-radius:4px;background:#4A463E}
 .cup{position:absolute;left:28px;bottom:100px;width:46px;height:40px;border-radius:0 0 14px 14px;background:#F3EEE4;box-shadow:inset -6px 0 0 rgba(0,0,0,.06)}
 .cup::after{content:"";position:absolute;right:-12px;top:8px;width:14px;height:16px;border:4px solid #F3EEE4;border-left:0;border-radius:0 10px 10px 0}
@@ -381,6 +382,8 @@ tr.click:hover td{background:var(--card-2)}
 .frame .tcard .note20{transform:scale(.6);margin:-8px 0}
 .frame .tcard.struck{opacity:.55}
 .frame .tcard.struck{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+
+.say.fade{transition:opacity .3s;opacity:0}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -730,15 +733,17 @@ const LEVELS = [
   async play(){
     W.set("bank", `<div class="sign"><img src="${IMG.bank}" alt="">Riverside Bank</div><div class="wins"><span></span><span></span></div>
       <div class="ana" id="ana"><div class="av">${FACE_ANA}</div><span class="nm">Ana · café owner</span></div><div class="desk"></div>`);
-    W.q("Ana wants a loan for a new oven.", "Listen to her request.");
+    W.q("Ana wants a loan for a new oven.", "Read her request.");
     await wait(500);
     const say = mk("div", "say", "I'd like to borrow £10,000 for a new oven. Sales are up three years running."); P.world.append(say);
-    await wait(1400);
+    await wait(900);
+    await W.lock("See her application", f => f(true));
+    say.classList.add("fade");
     const doc = mk("div", "paperdoc", `<b>Loan application</b><div class="ln"></div><div class="ln" style="width:70%"></div>Ana's Café<div class="amt">£10,000</div><span class="ink" id="ink">APPROVED</span>`);
     P.world.append(doc);
     const stamp = mk("div", "stamp pulse", `<span class="hd"></span><span class="nk"></span><span class="bs"></span><span class="rb"></span>`);
     P.world.append(stamp);
-    W.q("Her accounts look solid. Approve the loan.", "Drag the stamp onto the application.");
+    W.q("Ana asks to borrow £10,000 for a new oven. Her accounts look solid, so approve the loan.", "Drag the stamp onto the application.");
     const t = token();
     await new Promise((resolve, reject) => {
       const doStamp = async () => {
@@ -763,8 +768,8 @@ const LEVELS = [
     P.world.append(phone);
     W.$("#ana").style.transform = "translateY(-140px)"; W.$("#ana").style.opacity = "0";
     await wait(50); phone.classList.add("up"); await wait(700);
-    for (let i = 1; i <= 30; i++){ W.$("#bal").textContent = fmtGBP(10000 * i / 30); await wait(22); }
-    W.$("#pl").classList.add("on"); await wait(600);
+    for (let i = 1; i <= 30; i++){ W.$("#bal").textContent = fmtGBP(10000 * i / 30); await wait(30); }
+    W.$("#pl").classList.add("on"); await wait(1200);
     doc.animate([{ opacity:1 }, { opacity:0, transform:"translateY(40px) rotate(-4deg)" }], { duration:350, fill:"forwards" });
     const srcs = [ ["savings", IMG.bag, "Other customers' savings"], ["reserves", IMG.building, "The bank's reserves at the central bank"], ["created", IMG.sparkles, "Newly created by the bank"] ];
     const box = mk("div", "sources"); P.world.append(box);
@@ -867,7 +872,7 @@ const LEVELS = [
     pb.style.opacity = 1;
     for (let i = 0; i < nodes.length; i++){
       const r = rectOf(nodes[i].querySelector(".dot"));
-      await pb.animate([{ top:(i ? rectOf(nodes[i - 1].querySelector(".dot")).y + 1 : 110) + "px" }, { top:r.y + 1 + "px" }], { duration:AUTO() ? 5 : 420, easing:"ease-in-out", fill:"forwards" }).finished;
+      await pb.animate([{ top:(i ? rectOf(nodes[i - 1].querySelector(".dot")).y + 1 : 122) + "px" }, { top:r.y + 1 + "px" }], { duration:AUTO() ? 5 : 420, easing:"ease-in-out", fill:"forwards" }).finished;
       live(token());
       nodes[i].classList.add("lit"); W.$("#trk").style.height = ((i + 1) / nodes.length * 100) + "%";
       nodes[i].animate([{ transform:"none" }, { transform:"translateX(6px)" }, { transform:"none" }], { duration:300 });
